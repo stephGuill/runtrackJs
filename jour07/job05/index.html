@@ -1,0 +1,543 @@
+<!-- Déclaration du type de document HTML5 -->
+<!DOCTYPE html>
+<!-- Balise racine du document HTML avec l'attribut lang="fr" pour indiquer que la langue est le français -->
+<html lang="fr">
+<head>
+    <!-- Définit l'encodage des caractères en UTF-8 pour supporter tous les caractères spéciaux -->
+    <meta charset="UTF-8">
+    <!-- Meta viewport pour rendre la page responsive sur tous les appareils -->
+    <!-- width=device-width : la largeur s'adapte à la largeur de l'appareil -->
+    <!-- initial-scale=1.0 : zoom initial à 100% -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Titre de la page qui apparaît dans l'onglet du navigateur -->
+    <title>Job05 - Portfolio Créatif</title>
+    
+    <!-- Lien vers le CDN de Materialize CSS version 1.0.0 -->
+    <!-- Framework CSS qui fournit des composants et styles prédéfinis selon Material Design -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    
+    <!-- Lien vers les Material Icons de Google -->
+    <!-- Police d'icônes vectorielles utilisée avec Materialize -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<!-- Début du corps du document HTML -->
+<!-- grey lighten-4 = classe Materialize pour appliquer un fond gris très clair à toute la page -->
+<body class="grey lighten-4">
+    <!-- ============================================ -->
+    <!-- SECTION HEADER - En-tête avec logo et navigation -->
+    <!-- ============================================ -->
+    <header>
+        <!-- Composant de navigation Materialize -->
+        <!-- teal darken-3 = classe Materialize pour couleur teal (bleu-vert) foncée -->
+        <nav class="teal darken-3">
+            <!-- nav-wrapper = conteneur Materialize pour organiser les éléments de navigation -->
+            <!-- container = classe Materialize pour centrer le contenu avec marges latérales -->
+            <div class="nav-wrapper container">
+                <!-- Logo/marque du site avec icône -->
+                <!-- brand-logo = classe Materialize pour styliser le logo -->
+                <a href="index.html" class="brand-logo">
+                    <!-- Icône Material Icons (nuage) -->
+                    <i class="material-icons">cloud</i>
+                    Creative Studio
+                </a>
+                
+                <!-- Liste de navigation -->
+                <!-- right = aligne les liens à droite de la navbar -->
+                <!-- hide-on-med-and-down = masque le menu sur tablettes et mobiles (responsive) -->
+                <ul id="nav-mobile" class="right hide-on-med-and-down">
+                    <!-- Liens de navigation avec ancres (#) pour navigation interne -->
+                    <!-- Chaque lien contient une icône à gauche du texte -->
+                    <li><a href="#accueil"><i class="material-icons left">home</i>Accueil</a></li>
+                    <li><a href="#services"><i class="material-icons left">work</i>Services</a></li>
+                    <li><a href="#portfolio"><i class="material-icons left">collections</i>Portfolio</a></li>
+                    <li><a href="#equipe"><i class="material-icons left">group</i>Équipe</a></li>
+                    <li><a href="#contact"><i class="material-icons left">email</i>Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- SECTION MAIN - Contenu principal de la page -->
+    <!-- ============================================ -->
+    <main>
+        <!-- ========================================== -->
+        <!-- SECTION HERO - Bannière d'accueil -->
+        <!-- ========================================== -->
+        <!-- id="accueil" = identifiant pour la navigation par ancre -->
+        <!-- section = classe Materialize qui ajoute un padding vertical -->
+        <section id="accueil" class="section">
+            <!-- Conteneur pour centrer le contenu -->
+            <div class="container">
+                <!-- row = ligne du système de grille Materialize -->
+                <div class="row">
+                    <!-- col s12 = colonne prenant toute la largeur (12/12) sur tous les écrans -->
+                    <div class="col s12">
+                        <!-- card-panel = composant Materialize pour créer un panneau avec ombre -->
+                        <!-- teal lighten-5 = fond teal très clair -->
+                        <!-- z-depth-3 = ombre portée de niveau 3 (effet de profondeur Material Design) -->
+                        <div class="card-panel teal lighten-5 z-depth-3">
+                            <!-- Titre de niveau 2 -->
+                            <!-- center-align = centre le texte horizontalement -->
+                            <!-- teal-text text-darken-4 = texte teal très foncé -->
+                            <h2 class="center-align teal-text text-darken-4">
+                                <!-- Icône grande taille (large) -->
+                                <i class="material-icons large">lightbulb_outline</i>
+                                <!-- <br> = saut de ligne -->
+                                <br>Bienvenue dans notre univers créatif
+                            </h2>
+                            <!-- Paragraphe avec texte responsive -->
+                            <!-- flow-text = classe Materialize qui adapte la taille du texte selon l'écran -->
+                            <p class="flow-text center-align">
+                                Nous transformons vos idées en réalité digitale
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- Section Services avec cartes de différentes tailles -->
+        <!-- ============================================ -->
+        <!-- section : Conteneur sémantique pour une section de la page -->
+        <!-- id="services" : Identifiant unique pour ancrage depuis la navigation -->
+        <!-- class="section" : Classe Materialize ajoutant des paddings verticaux -->
+        <section id="services" class="section">
+            <!-- container : Centre le contenu avec largeur max responsive -->
+            <div class="container">
+                <!-- h3 : Titre de section avec alignement centré et couleur teal -->
+                <h3 class="center-align teal-text text-darken-3">Nos Services</h3>
+                <!-- row : Ligne flexbox pour grille de 12 colonnes -->
+                <div class="row">
+                    <!-- ====== Grande carte (8/12 colonnes = 66.66%) ====== -->
+                    <!-- col s12 m8 : 100% mobile, 66.66% tablette+ -->
+                    <div class="col s12 m8">
+                        <!-- card : Composant carte Material Design -->
+                        <!-- hoverable : Effet d'élévation au survol -->
+                        <!-- z-depth-2 : Ombre portée niveau 2 -->
+                        <div class="card hoverable z-depth-2">
+                            <!-- card-image : Section image de la carte -->
+                            <div class="card-image">
+                                <!-- Fond teal avec flexbox pour centrer l'icône -->
+                                <!-- teal lighten-2 : Vert-bleu clair -->
+                                <!-- style : Hauteur fixe + centrage flex -->
+                                <div class="teal lighten-2" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                                    <!-- material-icons : Icône Material Design -->
+                                    <!-- web : Icône navigateur/développement web -->
+                                    <!-- white-text : Couleur blanche -->
+                                    <!-- style : Grande taille (100px) -->
+                                    <i class="material-icons white-text" style="font-size: 100px;">web</i>
+                                </div>
+                            </div>
+                            <!-- card-content : Contenu textuel avec padding -->
+                            <div class="card-content">
+                                <!-- card-title : Titre de carte (24px) -->
+                                <span class="card-title">Développement Web</span>
+                                <!-- Description du service -->
+                                <p>Création de sites web modernes et responsives avec les dernières technologies. 
+                                   Nos solutions sur-mesure s'adaptent à tous vos besoins, du site vitrine à l'application complexe.</p>
+                            </div>
+                            <!-- card-action : Zone d'actions avec bordure top -->
+                            <div class="card-action">
+                                <!-- Liens avec couleur teal -->
+                                <a href="#" class="teal-text">En savoir plus</a>
+                                <a href="#" class="teal-text">Portfolio</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== Petite carte (4/12 colonnes = 33.33%) ====== -->
+                    <!-- col s12 m4 : 100% mobile, 33.33% tablette+ -->
+                    <div class="col s12 m4">
+                        <!-- Carte avec effets identiques pour cohérence -->
+                        <div class="card hoverable z-depth-2">
+                            <!-- card-content center-align : Contenu centré -->
+                            <div class="card-content center-align">
+                                <!-- material-icons large : Icône 4rem (64px) -->
+                                <!-- smartphone : Icône téléphone mobile -->
+                                <!-- teal-text : Couleur thématique -->
+                                <i class="material-icons large teal-text">smartphone</i>
+                                <!-- Titre du service -->
+                                <span class="card-title">Applications Mobile</span>
+                                <!-- Description courte -->
+                                <p>Développement d'apps iOS et Android performantes.</p>
+                            </div>
+                            <!-- card-action : Zone d'action centrée -->
+                            <div class="card-action center-align">
+                                <!-- btn-flat : Bouton sans fond (transparent) -->
+                                <a href="#" class="btn-flat teal-text">Découvrir</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== Deuxième rangée : 3 cartes moyennes égales ====== -->
+                <div class="row">
+                    <!-- ====== Carte 1 : Design UX/UI (orange) ====== -->
+                    <!-- col s12 m4 : 3 cartes × 4 colonnes = 12 colonnes total -->
+                    <div class="col s12 m4">
+                        <div class="card hoverable z-depth-2">
+                            <div class="card-content center-align">
+                                <!-- palette : Icône palette de couleurs -->
+                                <!-- orange-text : Couleur orange pour créativité -->
+                                <i class="material-icons large orange-text">palette</i>
+                                <span class="card-title">Design UX/UI</span>
+                                <p>Interfaces intuitives et esthétiques pour une expérience utilisateur optimale.</p>
+                            </div>
+                            <div class="card-action center-align">
+                                <!-- btn : Bouton avec fond coloré -->
+                                <!-- waves-effect waves-light : Effet ripple au clic -->
+                                <!-- orange : Fond orange cohérent avec l'icône -->
+                                <a href="#" class="btn waves-effect waves-light orange">Voir plus</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== Carte 2 : Marketing Digital (violet) ====== -->
+                    <div class="col s12 m4">
+                        <div class="card hoverable z-depth-2">
+                            <div class="card-content center-align">
+                                <!-- trending_up : Graphique en croissance -->
+                                <!-- purple-text : Violet pour marketing/analytics -->
+                                <i class="material-icons large purple-text">trending_up</i>
+                                <span class="card-title">Marketing Digital</span>
+                                <p>Stratégies digitales pour booster votre visibilité en ligne et vos conversions.</p>
+                            </div>
+                            <div class="card-action center-align">
+                                <!-- Bouton violet avec effet ripple -->
+                                <a href="#" class="btn waves-effect waves-light purple">Voir plus</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== Carte 3 : Cybersécurité (rouge) ====== -->
+                    <div class="col s12 m4">
+                        <div class="card hoverable z-depth-2">
+                            <div class="card-content center-align">
+                                <!-- security : Icône bouclier de sécurité -->
+                                <!-- red-text : Rouge pour alerte/sécurité -->
+                                <i class="material-icons large red-text">security</i>
+                                <span class="card-title">Cybersécurité</span>
+                                <p>Protection de vos données et sécurisation de vos infrastructures digitales.</p>
+                            </div>
+                            <div class="card-action center-align">
+                                <!-- Bouton rouge avec effet ripple -->
+                                <a href="#" class="btn waves-effect waves-light red">Voir plus</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- Section Portfolio avec cartes horizontales -->
+        <!-- ============================================ -->
+        <!-- section avec id="portfolio" pour ancrage navigation -->
+        <!-- grey lighten-3 : Fond gris très clair pour contraste -->
+        <section id="portfolio" class="section grey lighten-3">
+            <div class="container">
+                <!-- Titre de section avec couleur teal -->
+                <h3 class="center-align teal-text text-darken-3">Portfolio</h3>
+                <!-- Première rangée : 2 cartes horizontales -->
+                <div class="row">
+                    <!-- ====== Carte horizontale E-commerce ====== -->
+                    <!-- col s12 m6 : 100% mobile, 50% tablette+ -->
+                    <div class="col s12 m6">
+                        <!-- card horizontal : Carte avec layout horizontal (image à gauche, contenu à droite) -->
+                        <!-- hoverable z-depth-2 : Effet survol + ombre -->
+                        <div class="card horizontal hoverable z-depth-2">
+                            <!-- card-image avec largeur fixe 40% -->
+                            <!-- teal lighten-3 : Fond teal clair -->
+                            <div class="card-image teal lighten-3" style="width: 40%;">
+                                <!-- Div flexbox pour centrer l'icône verticalement/horizontalement -->
+                                <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+                                    <!-- shopping_cart : Icône panier e-commerce -->
+                                    <!-- font-size 60px : Taille moyenne -->
+                                    <i class="material-icons white-text" style="font-size: 60px;">shopping_cart</i>
+                                </div>
+                            </div>
+                            <!-- card-stacked : Groupe contenu + action verticalement -->
+                            <div class="card-stacked">
+                                <!-- Contenu textuel de la carte -->
+                                <div class="card-content">
+                                    <span class="card-title">E-commerce</span>
+                                    <p>Plateforme de vente en ligne avec gestion des stocks.</p>
+                                </div>
+                                <!-- Zone d'action -->
+                                <div class="card-action">
+                                    <a href="#" class="teal-text">Voir projet</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== Carte horizontale Restaurant (orange) ====== -->
+                    <div class="col s12 m6">
+                        <!-- Carte horizontale avec thème orange -->
+                        <div class="card horizontal hoverable z-depth-2">
+                            <!-- Image avec fond orange clair (40% largeur) -->
+                            <div class="card-image orange lighten-3" style="width: 40%;">
+                                <!-- Centrage flexbox de l'icône -->
+                                <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+                                    <!-- restaurant : Icône fourchette/couteau -->
+                                    <i class="material-icons white-text" style="font-size: 60px;">restaurant</i>
+                                </div>
+                            </div>
+                            <!-- Contenu empilé verticalement -->
+                            <div class="card-stacked">
+                                <div class="card-content">
+                                    <span class="card-title">Restaurant</span>
+                                    <p>Site vitrine avec système de réservation en ligne.</p>
+                                </div>
+                                <div class="card-action">
+                                    <!-- Lien orange pour cohérence thématique -->
+                                    <a href="#" class="orange-text">Voir projet</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== Deuxième rangée : 4 petites cartes icônes ====== -->
+                <div class="row">
+                    <!-- ====== Carte 1 : Santé (bleu) ====== -->
+                    <!-- col s12 m3 : 100% mobile, 25% tablette (4 cartes × 3 colonnes = 12) -->
+                    <div class="col s12 m3">
+                        <div class="card hoverable z-depth-2">
+                            <!-- card-content avec fond bleu clair et padding custom -->
+                            <!-- blue lighten-4 : Fond bleu très clair -->
+                            <!-- style : Padding vertical 40px, horizontal 20px -->
+                            <div class="card-content center-align blue lighten-4" style="padding: 40px 20px;">
+                                <!-- local_hospital : Icône croix médicale -->
+                                <!-- blue-text text-darken-2 : Bleu foncé niveau 2 -->
+                                <i class="material-icons large blue-text text-darken-2">local_hospital</i>
+                            </div>
+                            <!-- card-action avec texte simple (sans lien) -->
+                            <div class="card-action center-align">
+                                <span>Santé</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== Carte 2 : Éducation (vert) ====== -->
+                    <div class="col s12 m3">
+                        <div class="card hoverable z-depth-2">
+                            <!-- Fond vert clair avec padding identique -->
+                            <!-- green lighten-4 : Vert très clair -->
+                            <div class="card-content center-align green lighten-4" style="padding: 40px 20px;">
+                                <!-- school : Icône chapeau de diplômé -->
+                                <!-- green-text text-darken-2 : Vert foncé -->
+                                <i class="material-icons large green-text text-darken-2">school</i>
+                            </div>
+                            <div class="card-action center-align">
+                                <span>Éducation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== Carte 3 : Hôtellerie (amber) ====== -->
+                    <div class="col s12 m3">
+                        <div class="card hoverable z-depth-2">
+                            <!-- Fond amber (jaune-orangé) clair -->
+                            <!-- amber lighten-4 : Jaune-orangé très clair -->
+                            <div class="card-content center-align amber lighten-4" style="padding: 40px 20px;">
+                                <!-- hotel : Icône lit/hôtel -->
+                                <!-- amber-text text-darken-2 : Amber foncé -->
+                                <i class="material-icons large amber-text text-darken-2">hotel</i>
+                            </div>
+                            <div class="card-action center-align">
+                                <span>Hôtellerie</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== Carte 4 : Fitness (rose) ====== -->
+                    <div class="col s12 m3">
+                        <div class="card hoverable z-depth-2">
+                            <!-- Fond rose clair -->
+                            <!-- pink lighten-4 : Rose très clair -->
+                            <div class="card-content center-align pink lighten-4" style="padding: 40px 20px;">
+                                <!-- fitness_center : Icône haltère -->
+                                <!-- pink-text text-darken-2 : Rose foncé -->
+                                <i class="material-icons large pink-text text-darken-2">fitness_center</i>
+                            </div>
+                            <div class="card-action center-align">
+                                <span>Fitness</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- Section Équipe avec icônes circulaires -->
+        <!-- ============================================ -->
+        <!-- section id="equipe" pour ancrage navigation -->
+        <section id="equipe" class="section">
+            <div class="container">
+                <!-- Titre de section -->
+                <h3 class="center-align teal-text text-darken-3">Notre Équipe</h3>
+                <!-- Rangée avec 4 cartes membres -->
+                <div class="row">
+                    <!-- ====== Membre 1 : Marie (teal) ====== -->
+                    <!-- col s12 m6 l3 : 100% mobile, 50% tablette, 25% desktop -->
+                    <div class="col s12 m6 l3">
+                        <div class="card hoverable z-depth-2">
+                            <div class="card-content center-align">
+                                <!-- material-icons circle : Icône dans un cercle -->
+                                <!-- teal : Fond teal pour le cercle -->
+                                <!-- white-text : Icône blanche -->
+                                <!-- style : Taille 80px + padding 20px = cercle de ~120px -->
+                                <!-- person : Icône silhouette personne -->
+                                <i class="material-icons circle teal white-text" style="font-size: 80px; padding: 20px;">person</i>
+                                <!-- Nom du membre d'équipe -->
+                                <span class="card-title">Marie Dupont</span>
+                                <!-- grey-text : Texte gris pour le poste -->
+                                <p class="grey-text">Directrice Créative</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== Membre 2 : Jean (orange) ====== -->
+                    <div class="col s12 m6 l3">
+                        <div class="card hoverable z-depth-2">
+                            <div class="card-content center-align">
+                                <!-- circle orange : Cercle orange pour variété visuelle -->
+                                <i class="material-icons circle orange white-text" style="font-size: 80px; padding: 20px;">person</i>
+                                <span class="card-title">Jean Martin</span>
+                                <p class="grey-text">Lead Developer</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== Membre 3 : Sophie (violet) ====== -->
+                    <div class="col s12 m6 l3">
+                        <div class="card hoverable z-depth-2">
+                            <div class="card-content center-align">
+                                <!-- circle purple : Cercle violet -->
+                                <i class="material-icons circle purple white-text" style="font-size: 80px; padding: 20px;">person</i>
+                                <span class="card-title">Sophie Laurent</span>
+                                <p class="grey-text">UX Designer</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== Membre 4 : Pierre (rouge) ====== -->
+                    <div class="col s12 m6 l3">
+                        <div class="card hoverable z-depth-2">
+                            <div class="card-content center-align">
+                                <!-- circle red : Cercle rouge -->
+                                <i class="material-icons circle red white-text" style="font-size: 80px; padding: 20px;">person</i>
+                                <span class="card-title">Pierre Dubois</span>
+                                <p class="grey-text">Marketing Manager</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- Section Contact avec call-to-action -->
+        <!-- ============================================ -->
+        <!-- section id="contact" avec fond gris clair -->
+        <section id="contact" class="section grey lighten-3">
+            <div class="container">
+                <div class="row">
+                    <!-- col s12 m8 offset-m2 : 100% mobile, 66.66% centré sur tablette -->
+                    <!-- offset-m2 : Décalage de 2 colonnes sur medium pour centrer (2 + 8 + 2 = 12) -->
+                    <div class="col s12 m8 offset-m2">
+                        <!-- card z-depth-3 : Carte avec ombre prononcée (niveau 3) -->
+                        <div class="card z-depth-3">
+                            <div class="card-content">
+                                <!-- card-title avec icône et texte centrés -->
+                                <span class="card-title center-align teal-text">
+                                    <!-- mail_outline : Icône enveloppe -->
+                                    <i class="material-icons">mail_outline</i>
+                                    Contactez-nous
+                                </span>
+                                <!-- Texte descriptif gris centré -->
+                                <p class="center-align grey-text">Nous sommes là pour répondre à vos questions et concrétiser vos projets.</p>
+                                <!-- <br> : Espacement vertical -->
+                                <br>
+                                <!-- Row centrée pour le bouton -->
+                                <div class="row center-align">
+                                    <!-- btn-large : Grand bouton Materialize -->
+                                    <!-- waves-effect waves-light : Effet ripple au clic -->
+                                    <!-- teal : Couleur de fond teal -->
+                                    <a href="#" class="btn-large waves-effect waves-light teal">
+                                        <!-- material-icons left : Icône positionnée à gauche du texte -->
+                                        <!-- send : Icône avion en papier (envoi) -->
+                                        <i class="material-icons left">send</i>
+                                        Nous écrire
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <!-- Fermeture de la balise main (contenu principal) -->
+    </main>
+
+    <!-- ============================================ -->
+    <!-- Footer avec informations et liens -->
+    <!-- ============================================ -->
+    <!-- footer : Pied de page sémantique -->
+    <!-- page-footer : Classe Materialize pour footer avec style Material Design -->
+    <!-- teal darken-3 : Fond teal foncé pour contraste avec le contenu -->
+    <footer class="page-footer teal darken-3">
+        <div class="container">
+            <div class="row">
+                <!-- ====== Colonne gauche : Informations studio ====== -->
+                <!-- col l6 s12 : 50% sur large, 100% sur mobile -->
+                <div class="col l6 s12">
+                    <!-- h5 : Titre avec texte blanc -->
+                    <h5 class="white-text">
+                        <!-- cloud : Icône nuage pour Creative Studio -->
+                        <i class="material-icons">cloud</i>
+                        Creative Studio
+                    </h5>
+                    <!-- grey-text text-lighten-4 : Texte gris très clair pour lisibilité sur fond foncé -->
+                    <p class="grey-text text-lighten-4">
+                        Votre partenaire digital pour des solutions innovantes et créatives.
+                    </p>
+                </div>
+                <!-- ====== Colonne droite : Liens de navigation ====== -->
+                <!-- col l4 offset-l2 s12 : 33.33% avec offset de 16.66% sur large, 100% sur mobile -->
+                <!-- offset-l2 : Décalage de 2 colonnes sur large (6 + 2 + 4 = 12) -->
+                <div class="col l4 offset-l2 s12">
+                    <h5 class="white-text">Liens rapides</h5>
+                    <!-- Liste non ordonnée pour navigation footer -->
+                    <ul>
+                        <!-- Liens vers sections avec ancres (#id) -->
+                        <!-- grey-text text-lighten-3 : Gris clair pour liens -->
+                        <li><a class="grey-text text-lighten-3" href="#accueil">Accueil</a></li>
+                        <li><a class="grey-text text-lighten-3" href="#services">Services</a></li>
+                        <li><a class="grey-text text-lighten-3" href="#portfolio">Portfolio</a></li>
+                        <li><a class="grey-text text-lighten-3" href="#equipe">Équipe</a></li>
+                        <li><a class="grey-text text-lighten-3" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            </div>
+        </div>
+        <!-- ====== Section copyright du footer ====== -->
+        <!-- footer-copyright : Classe Materialize pour barre de copyright (fond plus fonc\u00e9) -->       <div class="footer-copyright">
+            <!-- container center-align : Contenu centr\u00e9 -->           <div class="container center-align">
+                <!-- Texte de copyright -->               © 2025 Creative Studio - Tous droits reserves
+                <!-- Lien align\u00e9 \u00e0 droite avec ic\u00f4ne -->              <!-- right : Classe Materialize pour alignement \u00e0 droite (float: right) -->               <!-- href="#!" : Lien vide (ne m\u00e8ne nulle part) -->              <a class="grey-text text-lighten-4 right" href="#!">
+                    <!-- material-icons tiny : Ic\u00f4ne tr\u00e8s petite (1rem) -->                   <!-- favorite : Ic\u00f4ne coeur -->                   <i class="material-icons tiny">favorite</i>
+                    Made with Materialize
+                </a>
+            </div>
+        </div>
+    <!-- Fermeture balise footer -->   </footer>
+
+    <!-- ============================================ -->   <!-- Import JavaScript de Materialize -->   <!-- ============================================ -->  <!-- Script CDN Materialize (min) -->   <!-- N\u00e9cessaire pour les composants interactifs : -->  <!-- - Sidenav mobile -->   <!-- - Dropdowns -->    <!-- - Modals -->    <!-- - Tooltips -->    <!-- - Carousel -->   <!-- - etc. -->   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<!-- Fermeture balise body --></body>
+<!-- Fermeture balise html --></html>

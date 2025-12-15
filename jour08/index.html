@@ -1,0 +1,724 @@
+<!-- Déclaration du type de document HTML5 -->
+<!DOCTYPE html>
+<!-- Ouverture de la balise HTML avec langue française et thème Bootstrap par défaut (light) -->
+<!-- L'attribut data-bs-theme="light" permet de contrôler le mode clair/sombre de Bootstrap 5 -->
+<html lang="fr" data-bs-theme="light">
+<head>
+  <!-- Encodage des caractères en UTF-8 pour supporter les accents et caractères spéciaux -->
+  <meta charset="UTF-8" />
+  <!-- Meta viewport pour le responsive design : adapte la largeur à l'écran et définit le zoom initial -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Titre de la page affiché dans l'onglet du navigateur -->
+  <title>Maquette Bootstrap Responsive</title>
+  <!-- Description de la page pour le référencement SEO -->
+  <meta name="description" content="Page responsive construite avec Bootstrap et jQuery." />
+  <!-- Préconnexion au CDN jsdelivr pour accélérer le chargement des ressources -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <!-- Lien vers le CSS de Bootstrap 5.3.3 hébergé sur CDN avec intégrité et CORS -->
+  <!-- L'attribut integrity garantit que le fichier n'a pas été modifié -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Lien vers notre fichier CSS personnalisé qui étend les styles Bootstrap -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <!-- Icône de l'onglet (favicon) utilisant une icône Bootstrap -->
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/box-seam.svg" />
+</head>
+<!-- Ouverture du body avec plusieurs attributs Bootstrap pour le scrollspy -->
+<!-- id="top" : point d'ancrage pour le retour en haut de page -->
+<!-- data-bs-spy="scroll" : active le scrollspy pour mettre en surbrillance les liens de navigation -->
+<!-- data-bs-target="#mainNav" : cible la navbar pour le scrollspy -->
+<!-- data-bs-offset="80" : décalage de 80px pour compenser la navbar fixe -->
+<!-- tabindex="0" : rend le body focusable pour le scrollspy -->
+<body id="top" data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80" tabindex="0">
+  
+  <!-- ========== NAVBAR - Barre de navigation fixe en haut ========== --> NAVBAR - Barre de navigation fixe en haut ========== -->
+  <!-- nav avec id pour le scrollspy -->
+  <!-- navbar : classe de base Bootstrap pour les barres de navigation -->
+  <!-- navbar-expand-lg : la navbar se déploie horizontalement à partir du breakpoint large (992px) -->
+  <!-- navbar-dark : style sombre de texte (blanc) pour contraster avec bg-primary -->
+  <!-- bg-primary : couleur de fond primaire Bootstrap (bleu) -->
+  <!-- fixed-top : fixe la navbar en haut de la page lors du scroll -->
+  <!-- py-3 : padding vertical de 1rem (16px) -->
+  <!-- shadow : ombre portée pour effet de profondeur -->
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top py-3 shadow">
+    <!-- Container Bootstrap pour centrer et limiter la largeur du contenu -->
+    <div class="container">
+      <!-- Lien du logo/marque de la navbar -->
+      <!-- navbar-brand : classe Bootstrap pour le branding -->
+      <!-- fw-bold : texte en gras -->
+      <!-- d-flex : active flexbox -->
+      <!-- align-items-center : centre verticalement les éléments flex -->
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="#hero">
+        <!-- Icône Bootstrap avec marge à droite -->
+        <span class="me-2"><i class="bi bi-bootstrap-fill"></i></span>Maquette
+      </a>
+      <!-- Bouton hamburger visible uniquement sur mobile (< 992px) -->
+      <!-- data-bs-toggle="offcanvas" : déclenche l'ouverture du menu offcanvas -->
+      <!-- data-bs-target : cible l'élément offcanvas à afficher -->
+      <!-- aria-controls : indique quel élément est contrôlé (accessibilité) -->
+      <!-- aria-label : label pour les lecteurs d'écran -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNav" aria-controls="offcanvasNav" aria-label="Menu">
+        <!-- Icône hamburger (3 barres) fournie par Bootstrap -->
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu de navigation desktop (caché sur mobile, visible à partir de lg) -->
+      <!-- collapse navbar-collapse : contenu qui se replie sur mobile -->
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <!-- Liste de navigation -->
+        <!-- navbar-nav : classe Bootstrap pour les listes de navigation -->
+        <!-- ms-auto : marge gauche automatique pour pousser le menu à droite -->
+        <!-- mb-2 mb-lg-0 : marge bottom de 0.5rem sur mobile, 0 sur large -->
+        <!-- align-items-lg-center : centre verticalement les items sur écrans large -->
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <!-- Chaque li.nav-item contient un lien de navigation -->
+          <!-- Les liens pointent vers des sections via des ancres (#id) -->
+          <li class="nav-item"><a class="nav-link" href="#features">Fonctionnalités</a></li>
+          <li class="nav-item"><a class="nav-link" href="#carousel">Galerie</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Tarifs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <!-- Item contenant le bouton de basculement de thème -->
+          <!-- ms-lg-3 : marge gauche de 1rem sur écrans large pour espacer du reste -->
+          <li class="nav-item ms-lg-3">
+            <!-- Bouton pour basculer entre mode clair et sombre -->
+            <!-- id="themeToggle" : ciblé par JavaScript pour gérer le clic -->
+            <!-- btn-outline-light : bouton avec bordure blanche et fond transparent -->
+            <!-- btn-sm : taille de bouton réduite -->
+            <!-- aria-pressed : indique l'état du bouton (false = mode clair actif) -->
+            <button id="themeToggle" class="btn btn-outline-light btn-sm" type="button" aria-pressed="false">
+              <!-- Icône de lune pour le mode sombre -->
+              <i class="bi bi-moon-stars-fill me-1"></i><span class="label">Mode sombre</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== OFFCANVAS - Menu mobile coulissant ========== -->
+  <!-- offcanvas : composant Bootstrap qui crée un panneau coulissant -->
+  <!-- offcanvas-end : le panneau apparaît depuis la droite -->
+  <!-- tabindex="-1" : permet de focus l'élément par JavaScript mais pas via Tab -->
+  <!-- id="offcanvasNav" : ciblé par le bouton toggler de la navbar -->
+  <!-- aria-labelledby : référence le titre pour l'accessibilité -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNav" aria-labelledby="offcanvasNavLabel">
+    <!-- En-tête de l'offcanvas avec titre et bouton de fermeture -->
+    <div class="offcanvas-header">
+      <!-- Titre de l'offcanvas -->
+      <!-- id="offcanvasNavLabel" : référencé par aria-labelledby du parent -->
+      <h5 class="offcanvas-title" id="offcanvasNavLabel">Menu</h5>
+      <!-- Bouton de fermeture (X) de l'offcanvas -->
+      <!-- btn-close : style Bootstrap pour le bouton de fermeture -->
+      <!-- data-bs-dismiss : ferme l'offcanvas au clic -->
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <!-- Corps de l'offcanvas contenant les liens de navigation -->
+    <div class="offcanvas-body">
+      <!-- Liste de navigation mobile identique à la navbar desktop -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <!-- Chaque lien inclut data-bs-dismiss="offcanvas" pour fermer le menu après le clic -->
+        <li class="nav-item"><a class="nav-link" href="#features" data-bs-dismiss="offcanvas">Fonctionnalités</a></li>
+        <li class="nav-item"><a class="nav-link" href="#carousel" data-bs-dismiss="offcanvas">Galerie</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing" data-bs-dismiss="offcanvas">Tarifs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq" data-bs-dismiss="offcanvas">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact" data-bs-dismiss="offcanvas">Contact</a></li>
+      </ul>
+      <!-- Séparateur horizontal -->
+      <hr>
+      <!-- Bouton de basculement de thème pour mobile -->
+      <!-- id="themeToggleCanvas" : ciblé par JavaScript (deuxième instance du toggle) -->
+      <!-- w-100 : largeur de 100% pour occuper toute la largeur disponible -->
+      <button id="themeToggleCanvas" class="btn btn-outline-primary w-100" type="button">
+        <i class="bi bi-moon-stars-fill me-1"></i>Basculer thème
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== HERO SECTION - Bannière d'accueil pleine hauteur ========== -->
+  <!-- header avec id="hero" pour l'ancre de navigation -->
+  <!-- hero-section : classe CSS personnalisée pour le style gradient -->
+  <!-- d-flex : active flexbox pour centrer le contenu -->
+  <!-- align-items-center : centre verticalement le contenu -->
+  <!-- min-vh-100 : hauteur minimale de 100vh (toute la hauteur de la fenêtre) -->
+  <!-- position-relative : positionnement relatif pour les éléments absolus enfants -->
+  <!-- overflow-hidden : masque le débordement pour l'élément de forme en arrière-plan -->
+  <header id="hero" class="hero-section d-flex align-items-center min-vh-100 position-relative overflow-hidden">
+    <!-- Container pour limiter et centrer la largeur du contenu -->
+    <!-- position-relative : pour superposer au-dessus de la forme d'arrière-plan -->
+    <div class="container position-relative">
+      <!-- Row avec centrage horizontal et alignement du texte au centre -->
+      <div class="row justify-content-center text-center">
+        <!-- Colonne occupe 8/12 de la largeur sur écrans large pour une meilleure lisibilité -->
+        <div class="col-lg-8">
+          <!-- Titre principal -->
+          <!-- display-4 : classe Bootstrap pour un titre très grand -->
+          <!-- fw-bold : texte en gras -->
+          <!-- mb-3 : marge bottom de 1rem -->
+          <!-- text-gradient : classe CSS personnalisée pour un effet de dégradé sur le texte -->
+          <h1 class="display-4 fw-bold mb-3">Construite avec <span class="text-gradient">Bootstrap 5</span></h1>
+          <!-- Sous-titre / description -->
+          <!-- lead : classe Bootstrap pour un texte de présentation plus grand -->
+          <!-- mb-4 : marge bottom de 1.5rem -->
+          <p class="lead mb-4">Maquette responsive utilisant les composants modernes, une structure claire et des interactions jQuery personnalisées.</p>
+          <!-- Conteneur flex pour les boutons d'action (CTA) -->
+          <!-- d-flex : active flexbox -->
+          <!-- flex-column : disposition en colonne sur mobile -->
+          <!-- flex-sm-row : passe en ligne sur small et plus (576px+) -->
+          <!-- gap-3 : espace de 1rem entre les éléments flex -->
+          <!-- justify-content-center : centre horizontalement -->
+          <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+            <!-- Bouton primaire "Découvrir" -->
+            <!-- btn-lg : grande taille de bouton -->
+            <!-- px-4 : padding horizontal de 1.5rem -->
+            <a href="#features" class="btn btn-primary btn-lg px-4">Découvrir</a>
+            <!-- Bouton secondaire avec contour -->
+            <a href="#contact" class="btn btn-outline-light btn-lg px-4">Nous contacter</a>
+          </div>
+          <!-- Indication visuelle pour inviter au scroll -->
+          <!-- mt-5 : marge top de 3rem -->
+          <!-- small : texte de petite taille -->
+          <!-- opacity-75 : opacité réduite à 75% -->
+          <div class="mt-5 small opacity-75">Défilez pour en savoir plus <i class="bi bi-arrow-down"></i></div>
+        </div>
+      </div>
+    </div>
+    <!-- Élément de forme décoratif en arrière-plan -->
+    <!-- hero-bg-shape : classe CSS personnalisée qui crée une forme abstraite avec position absolute -->
+    <div class="hero-bg-shape"></div>
+  </header>
+
+  <!-- ========== FEATURES SECTION - Fonctionnalités clés ========== -->
+  <!-- section avec id="features" pour l'ancre de navigation -->
+  <!-- py-5 : padding vertical de 3rem en haut et en bas -->
+  <section id="features" class="py-5">
+    <!-- Container Bootstrap pour centrer le contenu -->
+    <!-- py-4 : padding vertical supplémentaire de 1.5rem -->
+    <div class="container py-4">
+      <!-- Row d'en-tête avec grande marge bottom et alignement vertical en bas -->
+      <!-- mb-5 : marge bottom de 3rem -->
+      <!-- align-items-end : aligne les items flex en bas -->
+      <div class="row mb-5 align-items-end">
+        <!-- Colonne pour le titre et description (8/12 sur medium+) -->
+        <div class="col-md-8">
+          <!-- Titre de section de niveau 2 -->
+          <h2 class="fw-bold mb-3">Fonctionnalités clés</h2>
+          <!-- Description de section -->
+          <!-- text-muted : couleur de texte grise atténuée -->
+          <!-- mb-0 : pas de marge en bas -->
+          <p class="text-muted mb-0">Exemples de composants et de classes utilitaires pour accélérer le développement.</p>
+        </div>
+        <!-- Colonne pour le bouton d'action (4/12 sur medium+) -->
+        <!-- text-md-end : texte aligné à droite sur medium et plus -->
+        <!-- mt-3 mt-md-0 : marge top sur mobile, supprimée sur medium+ -->
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+          <a href="#pricing" class="btn btn-outline-primary">Voir les tarifs</a>
+        </div>
+      </div>
+      <!-- Grille de cartes de fonctionnalités -->
+      <!-- g-4 : gouttière (espacement) de 1.5rem entre les colonnes -->
+      <div class="row g-4">
+        <!-- Colonne : 6/12 sur small (2 par ligne), 3/12 sur large (4 par ligne) -->
+        <div class="col-sm-6 col-lg-3">
+          <!-- Carte Bootstrap avec hauteur 100% pour aligner toutes les cartes -->
+          <!-- feature-card : classe CSS personnalisée pour l'effet hover -->
+          <div class="card h-100 feature-card">
+            <!-- Corps de la carte contenant l'icône, titre et texte -->
+            <div class="card-body">
+              <!-- Cercle d'icône avec fond bleu primaire -->
+              <!-- icon-circle : classe CSS personnalisée pour créer un cercle -->
+              <!-- bg-primary : fond bleu Bootstrap -->
+              <!-- text-white : texte blanc -->
+              <div class="icon-circle bg-primary text-white mb-3"><i class="bi bi-lightning-charge-fill"></i></div>
+              <!-- Titre de la carte -->
+              <h5 class="card-title">Rapide</h5>
+              <!-- Texte descriptif de la carte -->
+              <p class="card-text">Utilisation extensive des classes utilitaires pour un prototypage ultra-rapide.</p>
+              <!-- Lien étiré qui rend toute la carte cliquable -->
+              <!-- stretched-link : classe Bootstrap qui étend la zone cliquable du lien -->
+              <a href="#" class="stretched-link" aria-label="Détail rapidité"></a>
+            </div>
+          </div>
+        </div>
+        <!-- Carte 2 : Responsive (fond vert) -->
+        <div class="col-sm-6 col-lg-3">
+          <div class="card h-100 feature-card">
+            <div class="card-body">
+              <!-- Icône avec fond vert succès -->
+              <div class="icon-circle bg-success text-white mb-3"><i class="bi bi-phone"></i></div>
+              <h5 class="card-title">Responsive</h5>
+              <p class="card-text">Grille mobile-first adaptative sur tous les breakpoints inclus.</p>
+              <a href="#" class="stretched-link" aria-label="Détail responsive"></a>
+            </div>
+          </div>
+        </div>
+        <!-- Carte 3 : Personnalisable (fond jaune) -->
+        <div class="col-sm-6 col-lg-3">
+          <div class="card h-100 feature-card">
+            <div class="card-body">
+              <!-- Icône avec fond jaune warning -->
+              <div class="icon-circle bg-warning text-white mb-3"><i class="bi bi-tools"></i></div>
+              <h5 class="card-title">Personnalisable</h5>
+              <p class="card-text">Couleurs, espaces, thèmes et composants ajustables aisément.</p>
+              <a href="#" class="stretched-link" aria-label="Détail personnalisable"></a>
+            </div>
+          </div>
+        </div>
+        <!-- Carte 4 : Fiable (fond rouge) -->
+        <div class="col-sm-6 col-lg-3">
+          <div class="card h-100 feature-card">
+            <div class="card-body">
+              <!-- Icône avec fond rouge danger -->
+              <div class="icon-circle bg-danger text-white mb-3"><i class="bi bi-shield-lock-fill"></i></div>
+              <h5 class="card-title">Fiable</h5>
+              <p class="card-text">Basée sur un framework éprouvé et maintenu activement.</p>
+              <a href="#" class="stretched-link" aria-label="Détail fiable"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CAROUSEL SECTION - Galerie d'images ========== -->
+  <!-- section avec fond gris secondaire pour différencier des autres sections -->
+  <!-- bg-body-secondary : fond gris clair Bootstrap -->
+  <section id="carousel" class="py-5 bg-body-secondary">
+    <div class="container py-4">
+      <!-- En-tête de section -->
+      <div class="row mb-4">
+        <div class="col-lg-8">
+          <h2 class="fw-bold">Galerie / Carousel</h2>
+          <p class="text-muted">Exemple du composant carousel avec légendes.</p>
+        </div>
+      </div>
+      <!-- Composant Carousel Bootstrap -->
+      <!-- id="mainCarousel" : identifiant unique pour cibler le carousel -->
+      <!-- carousel slide : classes Bootstrap pour le carousel avec transition slide -->
+      <!-- data-bs-ride="carousel" : démarre le carousel automatiquement au chargement -->
+      <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+        <!-- Indicateurs de slides (petits points en bas du carousel) -->
+        <div class="carousel-indicators">
+          <!-- Bouton indicateur pour la slide 1 -->
+          <!-- data-bs-target : cible le carousel à contrôler -->
+          <!-- data-bs-slide-to="0" : index de la slide (0 = première) -->
+          <!-- active : marque l'indicateur de la slide actuellement affichée -->
+          <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <!-- Indicateur pour la slide 2 -->
+          <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <!-- Indicateur pour la slide 3 -->
+          <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <!-- Conteneur des slides du carousel -->
+        <!-- rounded : bordures arrondies -->
+        <!-- shadow : ombre portée -->
+        <div class="carousel-inner rounded shadow">
+          <!-- Première slide (active = affichée par défaut) -->
+          <div class="carousel-item active">
+            <!-- Image de la slide (source Picsum pour images de démonstration) -->
+            <!-- d-block : affichage en block -->
+            <!-- w-100 : largeur de 100% -->
+            <img src="https://picsum.photos/1200/500?random=1" class="d-block w-100" alt="Image 1">
+            <!-- Légende de la slide superposée sur l'image -->
+            <!-- d-none d-md-block : cachée sur mobile, visible sur medium et plus -->
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Première slide</h5><p>Texte descriptif pour illustrer le composant.</p>
+            </div>
+          </div>
+          <!-- Deuxième slide -->
+          <div class="carousel-item">
+            <img src="https://picsum.photos/1200/500?random=2" class="d-block w-100" alt="Image 2">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Deuxième slide</h5><p>Encore un exemple de légende.</p>
+            </div>
+          </div>
+          <!-- Troisième slide -->
+          <div class="carousel-item">
+            <img src="https://picsum.photos/1200/500?random=3" class="d-block w-100" alt="Image 3">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Troisième slide</h5><p>Contenu de démonstration.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Bouton de contrôle précédent (flèche gauche) -->
+        <!-- carousel-control-prev : classe Bootstrap pour positionner à gauche -->
+        <!-- data-bs-slide="prev" : indique de passer à la slide précédente -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+          <!-- Icône de flèche gauche -->
+          <!-- aria-hidden : caché pour les lecteurs d'écran (redondant avec le label) -->
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <!-- Texte visible uniquement pour les lecteurs d'écran -->
+          <span class="visually-hidden">Précédent</span>
+        </button>
+        <!-- Bouton de contrôle suivant (flèche droite) -->
+        <!-- data-bs-slide="next" : passe à la slide suivante -->
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+          <!-- Icône de flèche droite -->
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Suivant</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRICING SECTION - Tarification ========== -->
+  <section id="pricing" class="py-5">
+    <div class="container py-4">
+      <!-- En-tête centrée de la section -->
+      <div class="row mb-5 text-center">
+        <div class="col">
+          <h2 class="fw-bold mb-3">Tarification flexible</h2>
+          <p class="text-muted">Choisissez une formule adaptée à vos besoins.</p>
+        </div>
+      </div>
+      <!-- Grille des cartes de tarification -->
+      <!-- align-items-stretch : étire toutes les cartes à la même hauteur -->
+      <div class="row g-4 align-items-stretch">
+        <!-- Colonne pour la carte Starter (4/12 = 1/3 de largeur sur medium+) -->
+        <div class="col-md-4">
+          <!-- Carte de tarification avec ombre légère -->
+          <!-- h-100 : hauteur 100% pour égaliser toutes les cartes -->
+          <!-- pricing-card : classe CSS personnalisée pour l'animation -->
+          <div class="card h-100 shadow-sm pricing-card">
+            <!-- En-tête de la carte avec le nom du plan -->
+            <div class="card-header text-center fw-bold">Starter</div>
+            <!-- Corps de la carte avec flexbox en colonne -->
+            <!-- d-flex flex-column : permet de pousser le bouton en bas avec mt-auto -->
+            <div class="card-body d-flex flex-column">
+              <!-- Prix principal avec taille d'affichage 6 -->
+              <!-- small : texte réduit pour "/mois" -->
+              <h3 class="display-6 text-center">9€<small class="fs-6 text-muted">/mois</small></h3>
+              <!-- Liste des fonctionnalités incluses -->
+              <!-- list-unstyled : supprime les puces de liste -->
+              <ul class="list-unstyled mt-3 mb-4">
+                <li>Base des composants</li>
+                <li>Support communautaire</li>
+                <li>MAJ trimestrielles</li>
+              </ul>
+              <!-- Bouton CTA -->
+              <!-- mt-auto : marge top automatique pour pousser le bouton en bas -->
+              <a href="#contact" class="btn btn-outline-primary mt-auto">Choisir</a>
+            </div>
+          </div>
+        </div>
+        <!-- Colonne pour la carte Pro (plan populaire) -->
+        <div class="col-md-4">
+          <!-- Carte mise en avant avec ombre importante et bordure primaire -->
+          <!-- shadow-lg : ombre portée plus prononcée -->
+          <!-- border-primary : bordure bleue pour attirer l'attention -->
+          <!-- position-relative : permet de positionner le badge en absolu -->
+          <div class="card h-100 shadow-lg border-primary pricing-card position-relative">
+            <!-- Badge "Populaire" positionné au-dessus de la carte -->
+            <!-- position-absolute : sort du flux normal -->
+            <!-- top-0 start-50 : positionne en haut au centre -->
+            <!-- translate-middle-x : décale de -50% en X pour centrer parfaitement -->
+            <span class="badge bg-primary position-absolute top-0 start-50 translate-middle-x mt-2">Populaire</span>
+            <div class="card-header text-center fw-bold">Pro</div>
+            <div class="card-body d-flex flex-column">
+              <h3 class="display-6 text-center">29€<small class="fs-6 text-muted">/mois</small></h3>
+              <ul class="list-unstyled mt-3 mb-4">
+                <li>Composants avancés</li>
+                <li>Support prioritaire</li>
+                <li>MAJ mensuelles</li>
+              </ul>
+              <!-- Bouton primaire plein (au lieu d'outline) pour attirer l'attention -->
+              <a href="#contact" class="btn btn-primary mt-auto">Choisir</a>
+            </div>
+          </div>
+        </div>
+        <!-- Colonne pour la carte Entreprise -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm pricing-card">
+            <div class="card-header text-center fw-bold">Entreprise</div>
+            <div class="card-body d-flex flex-column">
+              <!-- Prix personnalisé (pas de montant fixe) -->
+              <h3 class="display-6 text-center">Sur devis</h3>
+              <ul class="list-unstyled mt-3 mb-4">
+                <li>Personnalisation totale</li>
+                <li>Support dédié 24/7</li>
+                <li>MAJ continues</li>
+              </ul>
+              <a href="#contact" class="btn btn-outline-primary mt-auto">Demander</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ SECTION - Questions fréquentes ========== -->
+  <!-- Section avec fond gris pour alternance visuelle -->
+  <section id="faq" class="py-5 bg-body-secondary">
+    <div class="container py-4">
+      <!-- En-tête de section centrée -->
+      <div class="row mb-4 text-center">
+        <div class="col">
+          <h2 class="fw-bold mb-3">Questions fréquentes</h2>
+          <p class="text-muted">Réponses rapides aux questions courantes.</p>
+        </div>
+      </div>
+      <!-- Row centrée pour limiter la largeur de l'accordion -->
+      <div class="row justify-content-center">
+        <!-- Colonne limitée à 8/12 pour meilleure lisibilité -->
+        <div class="col-lg-8">
+          <!-- Composant Accordion Bootstrap pour questions/réponses repliables -->
+          <!-- id="faqAccordion" : utilisé par data-bs-parent pour ne garder qu'un item ouvert -->
+          <div class="accordion" id="faqAccordion">
+            <!-- Premier item d'accordion (ouvert par défaut) -->
+            <div class="accordion-item">
+              <!-- En-tête contenant le bouton cliquable -->
+              <!-- id="faq1" : référencé par aria-labelledby du contenu -->
+              <h2 class="accordion-header" id="faq1">
+                <!-- Bouton qui contrôle l'ouverture/fermeture -->
+                <!-- accordion-button : style Bootstrap pour le bouton -->
+                <!-- data-bs-toggle="collapse" : active le comportement de repliage -->
+                <!-- data-bs-target : cible l'élément à replier/déplier -->
+                <!-- aria-expanded="true" : indique que c'est ouvert par défaut -->
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">Quel est l'objectif de cette maquette ?</button>
+              </h2>
+              <!-- Contenu repliable de la question -->
+              <!-- collapse show : repliable et visible par défaut (show) -->
+              <!-- data-bs-parent : ferme les autres items quand celui-ci s'ouvre -->
+              <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="faq1" data-bs-parent="#faqAccordion">
+                <!-- Corps de la réponse -->
+                <div class="accordion-body">Démontrer l'utilisation de Bootstrap 5 pour structurer une page moderne, responsive et interactive.</div>
+              </div>
+            </div>
+            <!-- Deuxième item (fermé par défaut) -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq2">
+                <!-- collapsed : classe qui indique que le contenu est fermé -->
+                <!-- aria-expanded="false" : indique l'état fermé -->
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">Puis-je remplacer les contenus facilement ?</button>
+              </h2>
+              <!-- collapse sans "show" : fermé par défaut -->
+              <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="faq2" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Oui, chaque section utilise des composants facilement modifiables et des placeholders.</div>
+              </div>
+            </div>
+            <!-- Troisième item (fermé par défaut) -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faq3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">Pourquoi inclure jQuery ?</button>
+              </h2>
+              <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="faq3" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Bien que Bootstrap 5 n'en dépende plus, jQuery reste utile pour illustrer des interactions simples et rapides.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION - Formulaire de contact ========== -->
+  <section id="contact" class="py-5">
+    <div class="container py-4">
+      <!-- En-tête de section centrée -->
+      <div class="row mb-4 text-center">
+        <div class="col">
+          <h2 class="fw-bold mb-3">Contact</h2>
+          <p class="text-muted">Envoyez-nous votre message ou demande de devis.</p>
+        </div>
+      </div>
+      <!-- Grille à 2 colonnes : formulaire à gauche, infos à droite -->
+      <div class="row g-4">
+        <!-- Colonne du formulaire (moitié de largeur sur large) -->
+        <div class="col-lg-6">
+          <!-- Formulaire de contact -->
+          <!-- id="contactForm" : ciblé par JavaScript pour la validation -->
+          <!-- novalidate : désactive la validation HTML5 native pour utiliser Bootstrap -->
+          <form id="contactForm" novalidate>
+            <!-- Groupe de champ Nom -->
+            <!-- mb-3 : marge bottom de 1rem -->
+            <div class="mb-3">
+              <!-- Label associé au champ via l'attribut for -->
+              <label for="name" class="form-label">Nom</label>
+              <!-- Champ texte avec classe Bootstrap -->
+              <!-- required : attribut de validation HTML5 -->
+              <input type="text" class="form-control" id="name" required>
+              <!-- Message d'erreur affiché uniquement si le champ est invalide -->
+              <!-- invalid-feedback : classe Bootstrap pour le message d'erreur -->
+              <div class="invalid-feedback">Veuillez entrer votre nom.</div>
+            </div>
+            <!-- Groupe de champ Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <!-- type="email" : validation du format email par le navigateur -->
+              <input type="email" class="form-control" id="email" required>
+              <div class="invalid-feedback">Adresse email invalide.</div>
+            </div>
+            <!-- Groupe de champ Sélection Sujet -->
+            <div class="mb-3">
+              <label for="subject" class="form-label">Sujet</label>
+              <!-- Liste déroulante Bootstrap -->
+              <!-- form-select : classe Bootstrap pour les select -->
+              <select id="subject" class="form-select" required>
+                <!-- Option par défaut vide et désactivée pour forcer la sélection -->
+                <!-- selected : sélectionné par défaut -->
+                <!-- disabled : ne peut pas être resoumis -->
+                <option value="" selected disabled>Choisir...</option>
+                <option>Information</option>
+                <option>Support</option>
+                <option>Devis</option>
+              </select>
+              <div class="invalid-feedback">Veuillez sélectionner un sujet.</div>
+            </div>
+            <!-- Groupe de champ Message (zone de texte multiligne) -->
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <!-- textarea : champ texte multiligne -->
+              <!-- rows="5" : hauteur de 5 lignes -->
+              <textarea id="message" class="form-control" rows="5" required></textarea>
+              <div class="invalid-feedback">Le message est requis.</div>
+            </div>
+            <!-- Conteneur des boutons -->
+            <!-- d-grid : sur mobile, boutons en pleine largeur -->
+            <!-- d-sm-flex : sur small+, disposition flex en ligne -->
+            <!-- gap-3 : espace de 1rem entre les boutons -->
+            <div class="d-grid d-sm-flex gap-3">
+              <!-- Bouton de soumission du formulaire -->
+              <!-- type="submit" : déclenche l'événement submit géré par JavaScript -->
+              <button type="submit" class="btn btn-primary px-4">Envoyer</button>
+              <!-- Bouton de réinitialisation -->
+              <!-- type="reset" : efface tous les champs du formulaire -->
+              <button type="reset" class="btn btn-outline-secondary px-4">Réinitialiser</button>
+            </div>
+            <!-- Alerte de confirmation (cachée par défaut) -->
+            <!-- id="formAlert" : ciblée par JavaScript pour l'afficher -->
+            <!-- alert alert-success : alerte Bootstrap verte de succès -->
+            <!-- d-none : cachée par défaut -->
+            <!-- role="alert" : rôle ARIA pour l'accessibilité -->
+            <div id="formAlert" class="alert alert-success mt-4 d-none" role="alert">
+              Message envoyé (simulation) ✔️
+            </div>
+          </form>
+        </div>
+        <!-- Colonne droite : informations de contact -->
+        <div class="col-lg-6">
+          <!-- Boîte avec fond gris, padding, coins arrondis et hauteur 100% -->
+          <!-- p-4 : padding de 1.5rem -->
+          <!-- bg-body-secondary : fond gris clair -->
+          <!-- rounded : coins arrondis -->
+          <!-- d-flex flex-column : flexbox en colonne -->
+          <!-- justify-content-between : espace entre le contenu et le texte du bas -->
+          <div class="p-4 bg-body-secondary rounded h-100 d-flex flex-column justify-content-between">
+            <div>
+              <!-- Titre de la section informations -->
+              <h5 class="fw-bold mb-3">Informations</h5>
+              <!-- Adresse avec icône -->
+              <!-- me-2 : marge à droite de l'icône -->
+              <p class="mb-2"><i class="bi bi-geo-alt-fill text-primary me-2"></i>123 Rue Exemple, Paris</p>
+              <!-- Email avec icône -->
+              <p class="mb-2"><i class="bi bi-envelope-fill text-primary me-2"></i>contact@exemple.com</p>
+              <!-- Téléphone avec icône -->
+              <p class="mb-4"><i class="bi bi-telephone-fill text-primary me-2"></i>+33 1 23 45 67 89</p>
+              <!-- Sous-titre réseaux sociaux -->
+              <h6 class="fw-bold">Réseaux sociaux</h6>
+              <!-- Liens sociaux en ligne avec espacement -->
+              <!-- d-flex gap-3 : flexbox avec espace de 1rem -->
+              <!-- fs-4 : taille de police 1.5rem pour les icônes -->
+              <div class="d-flex gap-3 fs-4">
+                <!-- Chaque lien a un aria-label pour l'accessibilité -->
+                <a href="#" aria-label="Twitter" class="text-primary"><i class="bi bi-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn" class="text-primary"><i class="bi bi-linkedin"></i></a>
+                <a href="#" aria-label="GitHub" class="text-primary"><i class="bi bi-github"></i></a>
+              </div>
+            </div>
+            <!-- Note de confidentialité en bas -->
+            <!-- mt-4 : marge top -->
+            <!-- small : texte réduit -->
+            <div class="mt-4 small text-muted">Les données envoyées sont traitées conformément à notre politique.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER - Pied de page ========== -->
+  <!-- footer avec fond sombre et texte clair -->
+  <!-- bg-dark : fond noir -->
+  <!-- text-light : texte blanc/gris clair -->
+  <!-- position-relative : pour positionner le bouton retour en haut en absolu -->
+  <footer class="py-5 bg-dark text-light position-relative">
+    <div class="container">
+      <!-- Grille du footer avec gouttière et marge bottom -->
+      <div class="row g-4 mb-4">
+        <!-- Colonne 1 : Description de la maquette (4/12 sur medium+) -->
+        <div class="col-md-4">
+          <h5 class="fw-bold">Maquette</h5>
+          <p class="small">Exemple pédagogique d'une page Bootstrap 5 intégrant des interactions jQuery.</p>
+        </div>
+        <!-- Colonne 2 : Liens de navigation (2/12 sur medium+) -->
+        <div class="col-md-2">
+          <h6 class="fw-bold">Liens</h6>
+          <!-- Liste sans puces -->
+          <ul class="list-unstyled small">
+            <!-- footer-link : classe CSS personnalisée pour le style des liens -->
+            <li><a href="#features" class="footer-link">Fonctionnalités</a></li>
+            <li><a href="#pricing" class="footer-link">Tarifs</a></li>
+            <li><a href="#faq" class="footer-link">FAQ</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+        <!-- Colonne 3 : Formulaire Newsletter (3/12 sur medium+) -->
+        <div class="col-md-3">
+          <h6 class="fw-bold">Newsletter</h6>
+          <!-- Formulaire d'inscription newsletter -->
+          <!-- id="newsletterForm" : ciblé par JavaScript pour validation -->
+          <form id="newsletterForm" class="mt-2" novalidate>
+            <!-- input-group : groupe Bootstrap pour combiner input et bouton -->
+            <div class="input-group">
+              <input type="email" class="form-control" id="newsletterEmail" placeholder="Email" required>
+              <!-- Bouton intégré à droite de l'input -->
+              <button class="btn btn-primary" type="submit">OK</button>
+              <div class="invalid-feedback">Email requis.</div>
+            </div>
+            <!-- Alerte de confirmation (cachée par défaut) -->
+            <!-- alert-info : alerte bleue d'information -->
+            <div id="newsletterAlert" class="alert alert-info mt-3 d-none small" role="alert">Inscription enregistrée (simulation).</div>
+          </form>
+        </div>
+        <!-- Colonne 4 : Basculeur de thème (3/12 sur medium+) -->
+        <div class="col-md-3">
+          <h6 class="fw-bold">Thème</h6>
+          <p class="small mb-2">Basculer rapidement entre clair et sombre.</p>
+          <!-- Troisième instance du bouton de basculement de thème -->
+          <!-- id="themeToggleFooter" : ciblé par JavaScript -->
+          <button id="themeToggleFooter" class="btn btn-outline-light btn-sm" type="button"><i class="bi bi-circle-half me-1"></i>Basculer thème</button>
+        </div>
+      </div>
+      <!-- Séparateur horizontal avec bordure grise -->
+      <hr class="border-secondary" />
+      <!-- Ligne de copyright et crédits -->
+      <!-- d-flex flex-column : colonne sur mobile -->
+      <!-- flex-md-row : ligne sur medium+ -->
+      <!-- justify-content-between : espace entre les éléments -->
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small">
+        <!-- Copyright avec année dynamique injectée par JavaScript -->
+        <div>&copy; <span id="year"></span> Maquette Bootstrap. Tous droits réservés.</div>
+        <!-- Crédit Bootstrap -->
+        <!-- mt-3 mt-md-0 : marge top sur mobile, supprimée sur medium+ -->
+        <div class="mt-3 mt-md-0">Construit avec <a href="https://getbootstrap.com" class="text-decoration-none text-info">Bootstrap 5</a>.</div>
+      </div>
+    </div>
+    <!-- Bouton "Retour en haut" flottant (position fixed gérée par CSS) -->
+    <!-- id="backToTop" : ciblé par JavaScript pour affichage/masquage et scroll -->
+    <!-- rounded-circle : bouton circulaire -->
+    <!-- back-to-top : classe CSS personnalisée pour positionnement et animation -->
+    <button id="backToTop" class="btn btn-primary rounded-circle back-to-top" type="button" aria-label="Retour en haut"><i class="bi bi-arrow-up"></i></button>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <!-- jQuery 3.7.1 chargé depuis CDN avec intégrité SRI -->
+  <!-- Chargé en premier car notre script personnalisé l'utilise -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <!-- Bootstrap Bundle (inclut Popper pour les tooltips/popovers) -->
+  <!-- Version 5.3.3 avec intégrité SRI pour la sécurité -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- Script Bootstrap Icons (optionnel, pour fonctionnalités avancées d'icônes) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.js"></script>
+  <!-- Notre script JavaScript personnalisé contenant toutes les interactions -->
+  <!-- Chargé en dernier pour s'assurer que jQuery et Bootstrap sont disponibles -->
+  <script src="assets/js/scripts.js"></script>
+</body>
+</html>

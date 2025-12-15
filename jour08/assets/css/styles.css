@@ -1,0 +1,390 @@
+/* ========================================
+   STYLES PERSONNALISÉS - BOOTSTRAP 5
+   ======================================== */
+/* Ce fichier contient tous les styles CSS personnalisés
+   pour compléter et surcharger les styles de Bootstrap */
+
+/* ========================================
+   VARIABLES CSS (Custom Properties)
+   ======================================== */
+/* :root est le sélecteur qui cible l'élément racine du document (<html>)
+   Les variables CSS définies ici sont disponibles partout dans le document */
+:root {
+  /* --gradient-start : Variable pour la couleur de début du dégradé
+     #0d6efd correspond au bleu primaire de Bootstrap */
+  --gradient-start: #0d6efd;
+  
+  /* --gradient-end : Variable pour la couleur de fin du dégradé
+     #6610f2 correspond au violet/indigo de Bootstrap */
+  --gradient-end: #6610f2;
+}
+
+/* ========================================
+   STYLES GLOBAUX
+   ======================================== */
+/* Élément <html> : Racine du document */
+html { 
+  /* scroll-behavior: smooth active le défilement fluide
+     Quand on clique sur un lien ancre (#section), le scroll est animé
+     au lieu de sauter instantanément */
+  scroll-behavior: smooth; 
+}
+
+/* Élément <body> : Corps de la page */
+body { 
+  /* font-family définit la pile de polices (fallback cascade)
+     system-ui : Police système de l'OS (moderne)
+     -apple-system : Police système pour macOS/iOS
+     "Segoe UI" : Police pour Windows
+     Roboto : Police pour Android
+     "Helvetica Neue", Arial : Polices de secours classiques
+     sans-serif : Famille générique si aucune autre n'est disponible */
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; 
+}
+
+/* ========================================
+   SECTION HERO (Bannière principale)
+   ======================================== */
+/* .hero-section : Classe pour la section d'en-tête/bannière */
+.hero-section {
+  /* background : Définit l'arrière-plan avec un dégradé linéaire
+     linear-gradient : Fonction CSS pour créer un dégradé
+     135deg : Angle du dégradé (diagonal de haut-gauche vers bas-droite)
+     var(--gradient-start) : Utilise la variable CSS définie dans :root
+     var(--gradient-end) : Couleur de fin du dégradé */
+  background: linear-gradient(135deg,var(--gradient-start),var(--gradient-end));
+  
+  /* color : Couleur du texte
+     #fff est la notation hexadécimale pour blanc */
+  color: #fff;
+}
+
+/* .text-gradient : Classe pour appliquer un effet de dégradé sur le texte */
+.text-gradient { 
+  /* background : Crée un dégradé horizontal (90deg = de gauche à droite)
+     #ffc107 : Jaune/or (warning de Bootstrap)
+     #20c997 : Turquoise/cyan (teal de Bootstrap)
+     #0d6efd : Bleu (primary de Bootstrap) */
+  background: linear-gradient(90deg,#ffc107,#20c997,#0d6efd); 
+  
+  /* -webkit-background-clip: text : Propriété préfixée pour WebKit/Chrome/Safari
+     Définit que l'arrière-plan ne s'applique que sur le texte
+     (et non sur toute la boîte de l'élément) */
+  -webkit-background-clip: text; 
+  
+  /* background-clip: text : Version standard de la propriété ci-dessus
+     Permet la compatibilité avec les navigateurs modernes */
+  background-clip: text; 
+  
+  /* color: transparent : Rend le texte transparent
+     Combiné avec background-clip, cela permet de voir le dégradé
+     à travers les lettres du texte */
+  color: transparent; 
+}
+
+/* .hero-bg-shape : Classe pour un élément décoratif d'arrière-plan dans le hero */
+.hero-bg-shape { 
+  /* position: absolute : Positionne l'élément en dehors du flux normal
+     Il se positionne par rapport à son parent positionné (relative/absolute/fixed) */
+  position: absolute; 
+  
+  /* inset: 0 : Propriété raccourcie équivalente à:
+     top: 0; right: 0; bottom: 0; left: 0;
+     L'élément remplit tout l'espace de son parent */
+  inset: 0; 
+  
+  /* background : Crée un dégradé radial (circulaire)
+     circle : Forme circulaire (au lieu d'ellipse)
+     at 70% 30% : Centre du cercle à 70% horizontalement et 30% verticalement
+     rgba(255,255,255,0.25) : Blanc semi-transparent (25% d'opacité)
+     transparent 60% : Devient complètement transparent à 60% du rayon */
+  background: radial-gradient(circle at 70% 30%,rgba(255,255,255,0.25),transparent 60%); 
+  
+  /* pointer-events: none : Désactive tous les événements de souris
+     L'élément ne capte pas les clics, permettant de cliquer "à travers" */
+  pointer-events: none; 
+}
+
+/* ========================================
+   NAVBAR (Barre de navigation)
+   ======================================== */
+/* .navbar.scrolled : Sélecteur combiné pour navbar avec la classe scrolled
+   Appliqué quand l'utilisateur a scrollé (via JavaScript) */
+.navbar.scrolled { 
+  /* padding-top : Réduit l'espace intérieur en haut
+     .35rem = 0.35 × 16px (taille de base) ≈ 5.6px
+     !important : Force l'application de cette règle (surcharge Bootstrap) */
+  padding-top: .35rem !important; 
+  
+  /* padding-bottom : Réduit l'espace intérieur en bas */
+  padding-bottom: .35rem !important; 
+  
+  /* transition : Définit une animation de transition fluide
+     padding : Propriété à animer (le padding)
+     .25s : Durée de l'animation (0.25 seconde)
+     ease : Fonction de temporisation (début/fin lents, milieu rapide) */
+  transition: padding .25s ease; 
+}
+
+/* ========================================
+   CARTES DE FONCTIONNALITÉS
+   ======================================== */
+/* .feature-card .icon-circle : Sélecteur descendant
+   Cible les éléments avec classe icon-circle à l'intérieur d'une feature-card */
+.feature-card .icon-circle { 
+  /* width : Largeur de la boîte de l'icône */
+  width: 54px; 
+  
+  /* height : Hauteur de la boîte de l'icône */
+  height: 54px; 
+  
+  /* display: flex : Active Flexbox sur cet élément
+     Permet de centrer facilement le contenu (l'icône) */
+  display: flex; 
+  
+  /* align-items: center : Centre les éléments enfants verticalement
+     (sur l'axe transversal en Flexbox) */
+  align-items: center; 
+  
+  /* justify-content: center : Centre les éléments enfants horizontalement
+     (sur l'axe principal en Flexbox) */
+  justify-content: center; 
+  
+  /* border-radius: 50% : Arrondit les coins à 50%
+     Sur un carré (width = height), cela crée un cercle parfait */
+  border-radius: 50%; 
+  
+  /* font-size : Taille de la police de l'icône
+     1.4rem = 1.4 × 16px ≈ 22.4px */
+  font-size: 1.4rem; 
+}
+
+/* .feature-card : Classe pour les cartes de fonctionnalités */
+.feature-card { 
+  /* transition : Anime deux propriétés lors des changements
+     transform : Animation des transformations (déplacement, rotation, etc.)
+     box-shadow : Animation de l'ombre portée
+     .25s ease : Durée et fonction de temporisation pour les deux */
+  transition: transform .25s ease, box-shadow .25s ease; 
+}
+
+/* .feature-card:hover : Pseudo-classe activée au survol de la souris */
+.feature-card:hover { 
+  /* transform: translateY(-4px) : Déplace l'élément de 4px vers le haut
+     translateY avec valeur négative = mouvement vers le haut
+     Crée un effet de "levée" au survol */
+  transform: translateY(-4px); 
+  
+  /* box-shadow : Définit une ombre portée
+     0 : Décalage horizontal (pas de décalage)
+     1rem : Décalage vertical (16px vers le bas)
+     2rem : Rayon de flou (32px)
+     rgba(0,0,0,.15) : Noir avec 15% d'opacité */
+  box-shadow: 0 1rem 2rem rgba(0,0,0,.15); 
+}
+
+/* ========================================
+   CARTES DE TARIFICATION
+   ======================================== */
+/* .pricing-card : Classe pour les cartes de prix */
+.pricing-card { 
+  /* Même type de transition que les feature-cards */
+  transition: transform .25s ease, box-shadow .25s ease; 
+}
+
+/* .pricing-card:hover : État au survol des cartes de prix */
+.pricing-card:hover { 
+  /* translateY(-6px) : Déplace de 6px vers le haut (plus que les feature-cards)
+     Effet de levée plus prononcé pour attirer l'attention */
+  transform: translateY(-6px); 
+  
+  /* Ombre portée plus grande et plus intense que les feature-cards
+     1.25rem vertical, 2.5rem de flou, 20% d'opacité */
+  box-shadow: 0 1.25rem 2.5rem rgba(0,0,0,.2); 
+}
+
+/* ========================================
+   FOOTER (Pied de page)
+   ======================================== */
+/* footer .footer-link : Sélecteur descendant pour les liens dans le footer */
+footer .footer-link { 
+  /* color : Couleur du texte du lien
+     #adb5bd : Gris clair (gray-500 de Bootstrap) */
+  color: #adb5bd; 
+  
+  /* text-decoration: none : Retire le soulignement par défaut des liens */
+  text-decoration: none; 
+}
+
+/* footer .footer-link:hover : État au survol des liens du footer */
+footer .footer-link:hover { 
+  /* color: #fff : Change la couleur en blanc au survol */
+  color: #fff; 
+}
+
+/* ========================================
+   BOUTON RETOUR EN HAUT
+   ======================================== */
+/* .back-to-top : Classe pour le bouton de retour en haut de page */
+.back-to-top { 
+  /* position: fixed : Positionne l'élément par rapport à la fenêtre du navigateur
+     Il reste à la même position même lors du scroll */
+  position: fixed; 
+  
+  /* bottom: 1.25rem : Positionne l'élément à 20px du bas de la fenêtre */
+  bottom: 1.25rem; 
+  
+  /* right: 1.25rem : Positionne l'élément à 20px de la droite de la fenêtre */
+  right: 1.25rem; 
+  
+  /* width et height : Dimensions du bouton circulaire */
+  width: 48px; 
+  height: 48px; 
+  
+  /* display: flex : Active Flexbox pour centrer l'icône */
+  display: flex; 
+  
+  /* align-items et justify-content : Centre l'icône à l'intérieur du bouton */
+  align-items: center; 
+  justify-content: center; 
+  
+  /* box-shadow : Ombre portée pour donner de la profondeur au bouton
+     0.5rem vertical, 1rem de flou, noir à 30% d'opacité */
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.3); 
+  
+  /* opacity: 0 : Rend le bouton complètement transparent (invisible)
+     État initial avant que l'utilisateur ne scrolle */
+  opacity: 0; 
+  
+  /* visibility: hidden : Cache l'élément du DOM
+     Combiné avec opacity:0, assure que le bouton est vraiment invisible */
+  visibility: hidden; 
+  
+  /* transform: translateY(10px) : Décale le bouton de 10px vers le bas
+     État initial pour l'animation d'apparition (vient du bas) */
+  transform: translateY(10px); 
+  
+  /* transition: all .3s ease : Anime TOUTES les propriétés qui changent
+     Inclut opacity, visibility, transform
+     .3s = 0.3 seconde de durée */
+  transition: all .3s ease; 
+  
+  /* z-index: 1040 : Définit l'ordre d'empilement (profondeur)
+     1040 est suffisamment haut pour être au-dessus de la plupart des éléments
+     mais en dessous des modales Bootstrap (1050+) */
+  z-index: 1040; 
+}
+
+/* .back-to-top.show : État visible du bouton (classe ajoutée par JavaScript) */
+.back-to-top.show { 
+  /* opacity: 1 : Rend le bouton complètement opaque (visible) */
+  opacity: 1; 
+  
+  /* visibility: visible : Rend l'élément visible dans le DOM */
+  visibility: visible; 
+  
+  /* transform: translateY(0) : Ramène le bouton à sa position normale
+     Animation du bas vers sa position finale */
+  transform: translateY(0); 
+}
+
+/* ========================================
+   MODE SOMBRE (Dark Theme)
+   ======================================== */
+/* [data-bs-theme="dark"] : Sélecteur d'attribut
+   Cible les éléments quand l'attribut data-bs-theme vaut "dark"
+   Bootstrap 5.3+ utilise cet attribut sur <html> pour le thème */
+
+/* Mode sombre pour la section hero */
+[data-bs-theme="dark"] .hero-section { 
+  /* background : Dégradé modifié pour le mode sombre
+     #0d6efd : Bleu primaire
+     #212529 : Gris très foncé (presque noir)
+     Dégradé plus sombre et plus subtil qu'en mode clair */
+  background: linear-gradient(135deg,#0d6efd,#212529); 
+}
+
+/* Mode sombre pour le body */
+[data-bs-theme="dark"] body { 
+  /* background-color : Arrière-plan du body en mode sombre
+     #121416 : Gris très foncé, presque noir
+     Plus sombre que le gris par défaut de Bootstrap dark */
+  background-color: #121416; 
+}
+
+/* Mode sombre pour les cartes de fonctionnalités */
+[data-bs-theme="dark"] .feature-card { 
+  /* background-color : Arrière-plan des cartes en mode sombre
+     #1f2225 : Gris foncé légèrement plus clair que le body
+     Crée un contraste subtil */
+  background-color: #1f2225; 
+}
+
+/* Mode sombre pour les cartes de tarification */
+[data-bs-theme="dark"] .pricing-card { 
+  /* Même couleur d'arrière-plan que les feature-cards */
+  background-color: #1f2225; 
+}
+
+/* Mode sombre pour les boutons d'accordéon (FAQ) */
+[data-bs-theme="dark"] .accordion-button { 
+  /* background-color : Arrière-plan du bouton
+     #212529 : Gris foncé standard de Bootstrap dark */
+  background-color: #212529; 
+  
+  /* color : Couleur du texte en blanc pour le contraste */
+  color: #fff; 
+}
+
+/* ========================================
+   ÉTATS DES FORMULAIRES
+   ======================================== */
+/* Styles pour les champs de formulaire invalides */
+/* .was-validated : Classe Bootstrap ajoutée au formulaire après validation */
+/* .form-control:invalid : Pseudo-classe pour les champs invalides */
+/* Virgule = sélecteur multiple (OU logique) */
+.was-validated .form-control:invalid, .form-control.is-invalid { 
+  /* border-color : Couleur de la bordure
+     #dc3545 : Rouge (danger de Bootstrap)
+     Indique visuellement une erreur */
+  border-color: #dc3545; 
+}
+
+/* Styles pour les champs de formulaire valides */
+.was-validated .form-control:valid, .form-control.is-valid { 
+  /* border-color : Couleur de la bordure
+     #198754 : Vert (success de Bootstrap)
+     Indique visuellement un champ correct */
+  border-color: #198754; 
+}
+
+/* ========================================
+   OFFCANVAS (Menu latéral mobile)
+   ======================================== */
+/* .offcanvas : Classe Bootstrap pour le menu latéral coulissant */
+.offcanvas { 
+  /* backdrop-filter: blur(4px) : Applique un flou à l'arrière-plan
+     4px : Intensité du flou
+     Effet moderne de "glassmorphism" (verre dépoli)
+     L'arrière-plan visible derrière le menu devient flou */
+  backdrop-filter: blur(4px); 
+}
+
+/* ========================================
+   ADAPTATIONS RESPONSIVE
+   ======================================== */
+/* @media : Règle CSS pour appliquer des styles conditionnels
+   selon les caractéristiques du périphérique */
+
+/* (max-width: 575.98px) : Condition pour les écrans de largeur ≤ 575.98px
+   Correspond aux très petits écrans (smartphones en portrait)
+   575.98px = Juste en dessous du breakpoint "sm" de Bootstrap (576px) */
+@media (max-width: 575.98px) {
+  /* .display-4 : Classe Bootstrap pour les grands titres */
+  .display-4 { 
+    /* font-size : Réduit la taille de la police sur petits écrans
+       2.4rem = 38.4px (au lieu de la taille par défaut plus grande)
+       Évite que le titre ne prenne trop de place ou ne déborde */
+    font-size: 2.4rem; 
+  }
+}
