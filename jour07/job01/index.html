@@ -1,0 +1,343 @@
+<!-- Déclaration du type de document HTML5 -->
+<!DOCTYPE html>
+<!-- Balise racine du document HTML avec attribut lang="fr" pour indiquer la langue française -->
+<html lang="fr">
+<head>
+    <!-- Définit l'encodage des caractères en UTF-8 pour supporter les caractères spéciaux -->
+    <meta charset="UTF-8">
+    <!-- Meta viewport pour rendre la page responsive (adaptée aux mobiles, tablettes, desktop) -->
+    <!-- width=device-width : la largeur s'adapte à la largeur de l'appareil -->
+    <!-- initial-scale=1.0 : zoom initial à 100% -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Titre de la page qui apparaît dans l'onglet du navigateur -->
+    <title>Formulaire d'inscription</title>
+    
+    <!-- Lien vers le CDN de Materialize CSS version 1.0.0 -->
+    <!-- Framework CSS qui fournit des composants et styles prédéfinis selon Material Design -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    
+    <!-- Lien vers les Material Icons de Google -->
+    <!-- Police d'icônes vectorielles utilisée avec Materialize -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<!-- Début du corps du document HTML contenant tout le contenu visible -->
+<body>
+    <!-- ============================================ -->
+    <!-- HEADER - En-tête de la page avec navigation -->
+    <!-- ============================================ -->
+    <header>
+        <!-- Composant nav de Materialize pour la barre de navigation -->
+        <nav>
+            <!-- nav-wrapper = conteneur de la navigation Materialize -->
+            <!-- blue darken-2 = classe Materialize pour couleur bleue foncée -->
+            <div class="nav-wrapper blue darken-2">
+                <!-- Logo/nom du site -->
+                <!-- brand-logo = classe Materialize pour styliser le logo -->
+                <!-- center = classe Materialize pour centrer le logo -->
+                <a href="index.html" class="brand-logo center">Mon Site</a>
+                
+                <!-- Liste de navigation -->
+                <!-- left = positionne les liens à gauche -->
+                <!-- hide-on-med-and-down = masque le menu sur tablettes et mobiles (responsive) -->
+                <ul id="nav-mobile" class="left hide-on-med-and-down">
+                    <!-- Chaque élément de menu contient un lien avec une icône -->
+                    <li>
+                        <a href="index.html">
+                            <!-- Icône Material Icons -->
+                            <!-- left = positionne l'icône à gauche du texte -->
+                            <i class="material-icons left">home</i>Accueil
+                        </a>
+                    </li>
+                    <li>
+                        <a href="index.html">
+                            <i class="material-icons left">person_add</i>Inscription
+                        </a>
+                    </li>
+                    <li>
+                        <a href="index.html">
+                            <i class="material-icons left">login</i>Connexion
+                        </a>
+                    </li>
+                    <li>
+                        <a href="index.html">
+                            <i class="material-icons left">search</i>Rechercher
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- SECTION FORMULAIRE D'INSCRIPTION -->
+    <!-- ============================================ -->
+    <!-- container = classe Materialize pour centrer le contenu avec marges latérales -->
+    <!-- style inline pour ajouter un espacement en haut -->
+    <section class="container" style="margin-top: 30px;">
+        <!-- row = ligne du système de grille Materialize (12 colonnes) -->
+        <div class="row">
+            <!-- Colonne responsive avec le système de grille Materialize : -->
+            <!-- s12 = 12 colonnes sur 12 sur petits écrans (small) = 100% de largeur -->
+            <!-- m10 = 10 colonnes sur 12 sur moyens écrans (medium) -->
+            <!-- offset-m1 = décalage d'1 colonne sur moyens écrans pour centrer -->
+            <!-- l8 = 8 colonnes sur 12 sur grands écrans (large) -->
+            <!-- offset-l2 = décalage de 2 colonnes sur grands écrans pour centrer -->
+            <div class="col s12 m10 offset-m1 l8 offset-l2">
+                <!-- card = composant carte Materialize avec ombre et bordures -->
+                <div class="card">
+                    <!-- card-content = zone de contenu de la carte avec padding -->
+                    <div class="card-content">
+                        <!-- card-title = classe Materialize pour le titre de la carte -->
+                        <span class="card-title">Création de compte</span>
+                        
+                        <!-- Formulaire HTML -->
+                        <!-- action = URL où envoyer les données du formulaire -->
+                        <!-- method="post" = méthode HTTP pour envoyer les données -->
+                        <form action="index.html" method="post">
+                            
+                            <!-- ========================================== -->
+                            <!-- SECTION CIVILITÉ (Boutons radio) -->
+                            <!-- ========================================== -->
+                            <div class="row">
+                                <!-- Colonne prenant toute la largeur -->
+                                <div class="col s12">
+                                    <p><strong>Civilité :</strong></p>
+                                    
+                                    <!-- Option Monsieur -->
+                                    <p>
+                                        <!-- Label Materialize pour le bouton radio -->
+                                        <label>
+                                            <!-- Input radio -->
+                                            <!-- name = groupe de boutons radio (un seul sélectionnable) -->
+                                            <!-- type="radio" = bouton radio -->
+                                            <!-- value = valeur envoyée au serveur -->
+                                            <!-- checked = sélectionné par défaut -->
+                                            <input name="civilite" type="radio" value="monsieur" checked />
+                                            <!-- Texte du label -->
+                                            <span>Monsieur</span>
+                                        </label>
+                                    </p>
+                                    
+                                    <!-- Option Madame -->
+                                    <p>
+                                        <label>
+                                            <input name="civilite" type="radio" value="madame" />
+                                            <span>Madame</span>
+                                        </label>
+                                    </p>
+                                    
+                                    <!-- Option Autre -->
+                                    <p>
+                                        <label>
+                                            <input name="civilite" type="radio" value="autre" />
+                                            <span>Autre</span>
+                                        </label>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- ========================================== -->
+                            <!-- SECTION PRÉNOM ET NOM (Deux colonnes) -->
+                            <!-- ========================================== -->
+                            <div class="row">
+                                <!-- Colonne pour le Prénom -->
+                                <!-- input-field = classe Materialize pour styliser les champs de saisie -->
+                                <!-- col s12 m6 = 100% sur petits écrans, 50% sur moyens écrans et plus -->
+                                <div class="input-field col s12 m6">
+                                    <!-- Icône Material Icons qui apparaît à gauche du champ -->
+                                    <!-- prefix = classe Materialize pour positionner l'icône comme préfixe -->
+                                    <i class="material-icons prefix">person</i>
+                                    <!-- Champ de saisie texte -->
+                                    <!-- id = identifiant unique pour lier au label -->
+                                    <!-- name = nom du champ envoyé au serveur -->
+                                    <!-- type="text" = champ de texte simple -->
+                                    <!-- validate = classe Materialize pour activer la validation -->
+                                    <!-- required = attribut HTML5 indiquant que le champ est obligatoire -->
+                                    <input id="prenom" name="prenom" type="text" class="validate" required>
+                                    <!-- Label Materialize (se positionne au-dessus du champ quand il est rempli) -->
+                                    <!-- for = lie le label à l'input via l'id -->
+                                    <label for="prenom">Prénom</label>
+                                </div>
+
+                                <!-- Colonne pour le Nom -->
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix">person</i>
+                                    <input id="nom" name="nom" type="text" class="validate" required>
+                                    <label for="nom">Nom</label>
+                                </div>
+                            </div>
+
+                            <!-- ========================================== -->
+                            <!-- SECTION ADRESSE (Une colonne) -->
+                            <!-- ========================================== -->
+                            <div class="row">
+                                <!-- Colonne prenant toute la largeur -->
+                                <div class="input-field col s12">
+                                    <!-- Icône maison pour l'adresse -->
+                                    <i class="material-icons prefix">home</i>
+                                    <input id="adresse" name="adresse" type="text" class="validate" required>
+                                    <label for="adresse">Adresse</label>
+                                </div>
+                            </div>
+
+                            <!-- ========================================== -->
+                            <!-- SECTION EMAIL -->
+                            <!-- ========================================== -->
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <!-- Icône email -->
+                                    <i class="material-icons prefix">email</i>
+                                    <!-- type="email" = validation HTML5 pour format email -->
+                                    <input id="email" name="email" type="email" class="validate" required>
+                                    <label for="email">Adresse email</label>
+                                </div>
+                            </div>
+
+                            <!-- ========================================== -->
+                            <!-- SECTION MOTS DE PASSE (Deux colonnes) -->
+                            <!-- ========================================== -->
+                            <div class="row">
+                                <!-- Colonne pour le mot de passe -->
+                                <div class="input-field col s12 m6">
+                                    <!-- Icône cadenas pour le mot de passe -->
+                                    <i class="material-icons prefix">lock</i>
+                                    <!-- type="password" = masque les caractères saisis -->
+                                    <input id="password" name="password" type="password" class="validate" required>
+                                    <label for="password">Mot de passe</label>
+                                </div>
+
+                                <!-- Colonne pour la confirmation du mot de passe -->
+                                <div class="input-field col s12 m6">
+                                    <i class="material-icons prefix">lock</i>
+                                    <input id="password_confirm" name="password_confirm" type="password" class="validate" required>
+                                    <label for="password_confirm">Confirmer le mot de passe</label>
+                                </div>
+                            </div>
+
+                            <!-- ========================================== -->
+                            <!-- SECTION PASSIONS (Checkboxes) -->
+                            <!-- ========================================== -->
+                            <div class="row">
+                                <div class="col s12">
+                                    <p><strong>Vos passions :</strong></p>
+                                    
+                                    <!-- Option Informatique -->
+                                    <p>
+                                        <!-- Label Materialize pour checkbox -->
+                                        <label>
+                                            <!-- Checkbox HTML -->
+                                            <!-- type="checkbox" = case à cocher (plusieurs sélections possibles) -->
+                                            <!-- name = nom du champ (plusieurs checkboxes peuvent avoir le même nom) -->
+                                            <!-- value = valeur envoyée si cochée -->
+                                            <input type="checkbox" name="passions" value="informatique" />
+                                            <!-- Texte du label -->
+                                            <span>Informatique</span>
+                                        </label>
+                                    </p>
+                                    
+                                    <!-- Option Voyages -->
+                                    <p>
+                                        <label>
+                                            <input type="checkbox" name="passions" value="voyages" />
+                                            <span>Voyages</span>
+                                        </label>
+                                    </p>
+                                    
+                                    <!-- Option Sport -->
+                                    <p>
+                                        <label>
+                                            <input type="checkbox" name="passions" value="sport" />
+                                            <span>Sport</span>
+                                        </label>
+                                    </p>
+                                    
+                                    <!-- Option Lecture -->
+                                    <p>
+                                        <label>
+                                            <input type="checkbox" name="passions" value="lecture" />
+                                            <span>Lecture</span>
+                                        </label>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- ========================================== -->
+                            <!-- SECTION BOUTON DE VALIDATION -->
+                            <!-- ========================================== -->
+                            <div class="row">
+                                <!-- Colonne centrée -->
+                                <!-- center-align = classe Materialize pour centrer le contenu -->
+                                <div class="col s12 center-align">
+                                    <!-- Bouton de soumission du formulaire -->
+                                    <!-- btn = classe Materialize pour styliser le bouton -->
+                                    <!-- waves-effect = effet d'ondulation au clic (Material Design) -->
+                                    <!-- waves-light = ondulation de couleur claire -->
+                                    <!-- blue darken-2 = couleur bleue foncée -->
+                                    <!-- type="submit" = soumet le formulaire au clic -->
+                                    <button class="btn waves-effect waves-light blue darken-2" type="submit">
+                                        Valider
+                                        <!-- Icône Material Icons à droite du texte -->
+                                        <!-- right = positionne l'icône à droite -->
+                                        <i class="material-icons right">send</i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        <!-- Fin du formulaire -->
+                    </div>
+                    <!-- Fin du contenu de la carte -->
+                </div>
+                <!-- Fin de la carte -->
+            </div>
+            <!-- Fin de la colonne -->
+        </div>
+        <!-- Fin de la ligne -->
+    </section>
+    <!-- Fin de la section formulaire -->
+
+    <!-- ============================================ -->
+    <!-- FOOTER - Pied de page -->
+    <!-- ============================================ -->
+    <!-- page-footer = composant footer Materialize -->
+    <!-- blue darken-2 = fond bleu foncé -->
+    <footer class="page-footer blue darken-2">
+        <!-- Conteneur principal du footer -->
+        <div class="container">
+            <div class="row">
+                <!-- Colonne prenant toute la largeur -->
+                <div class="col s12">
+                    <!-- Liste de liens du footer -->
+                    <ul>
+                        <!-- Chaque lien avec un style gris clair -->
+                        <!-- grey-text = couleur de texte grise -->
+                        <!-- text-lighten-3 = éclaircit la couleur de 3 niveaux -->
+                        <li><a class="grey-text text-lighten-3" href="index.html">Accueil</a></li>
+                        <li><a class="grey-text text-lighten-3" href="index.html">Inscription</a></li>
+                        <li><a class="grey-text text-lighten-3" href="index.html">Connexion</a></li>
+                        <li><a class="grey-text text-lighten-3" href="index.html">Rechercher</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section copyright du footer -->
+        <!-- footer-copyright = classe Materialize pour la zone de copyright -->
+        <div class="footer-copyright">
+            <div class="container">
+                <!-- Symbole © pour le copyright -->
+                © 2025 Tous droits réservés
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- SCRIPTS JAVASCRIPT -->
+    <!-- ============================================ -->
+    <!-- Lien vers le fichier JavaScript de Materialize -->
+    <!-- Ce fichier contient tout le JavaScript nécessaire pour les composants interactifs -->
+    <!-- (animations, validation de formulaires, modals, etc.) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+<!-- Fin du corps du document -->
+</html>
+<!-- Fin du document HTML -->

@@ -1,0 +1,86 @@
+<!-- Déclaration du type de document HTML5 -->
+<!DOCTYPE html>
+<!-- Balise racine du document HTML avec l'attribut lang="fr" pour indiquer que la langue est le français -->
+<html lang="fr">
+<head>
+    <!-- Définit l'encodage des caractères en UTF-8 pour supporter tous les caractères spéciaux (accents, symboles, etc.) -->
+    <meta charset="UTF-8">
+    <!-- Meta viewport pour rendre la page responsive sur tous les appareils -->
+    <!-- width=device-width : la largeur de la page s'adapte à la largeur de l'appareil -->
+    <!-- initial-scale=1.0 : zoom initial à 100% (pas de zoom par défaut) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Titre de la page qui apparaît dans l'onglet du navigateur -->
+    <title>Job02 - Header avec Materialize</title>
+    
+    <!-- Lien vers le CDN (Content Delivery Network) de Materialize CSS version 1.0.0 -->
+    <!-- Materialize est un framework CSS basé sur Material Design de Google -->
+    <!-- Ce fichier contient tous les styles prédéfinis pour les composants Materialize -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    
+    <!-- Lien vers les Material Icons de Google -->
+    <!-- Police d'icônes vectorielles pour utiliser des icônes dans la page -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<!-- Début du corps du document HTML qui contient tout le contenu visible de la page -->
+<body>
+    <!-- ============================================ -->
+    <!-- SECTION HEADER - En-tête avec navigation colorée et alignée -->
+    <!-- ============================================ -->
+    <header>
+        <!-- Composant de navigation Materialize -->
+        <!-- nav = élément HTML5 sémantique pour la navigation -->
+        <!-- blue darken-2 = classe Materialize pour appliquer une couleur bleue foncée au fond -->
+        <nav class="blue darken-2">
+            <!-- nav-wrapper = conteneur Materialize pour organiser les éléments de navigation -->
+            <!-- container = classe Materialize pour centrer le contenu avec des marges latérales adaptatives -->
+            <div class="nav-wrapper container">
+                <!-- Lien du logo/marque du site -->
+                <!-- brand-logo = classe Materialize pour styliser le logo du site -->
+                <a href="index.html" class="brand-logo">Mon Site</a>
+                
+                <!-- Liste de navigation -->
+                <!-- id="nav-mobile" = identifiant unique pour cibler cette liste -->
+                <!-- right = classe Materialize pour aligner les liens à droite de la navbar -->
+                <!-- hide-on-med-and-down = classe Materialize responsive qui masque le menu sur tablettes et mobiles -->
+                <ul id="nav-mobile" class="right hide-on-med-and-down">
+                    <!-- Éléments de liste contenant les liens de navigation -->
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html">Inscription</a></li>
+                    <li><a href="index.html">Connexion</a></li>
+                    <li><a href="index.html">Rechercher</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- SECTION MAIN - Contenu principal de la page -->
+    <!-- ============================================ -->
+    <!-- main = élément HTML5 sémantique pour le contenu principal -->
+    <!-- container = classe Materialize pour centrer le contenu avec marges latérales -->
+    <main class="container">
+        <!-- section = classe Materialize qui ajoute un padding vertical pour espacer le contenu -->
+        <div class="section">
+            <!-- Titre principal de niveau 1 -->
+            <!-- center-align = classe Materialize pour centrer le texte horizontalement -->
+            <h1 class="center-align">Bienvenue</h1>
+            
+            <!-- Paragraphe de texte -->
+            <!-- flow-text = classe Materialize qui adapte automatiquement la taille du texte selon la largeur de l'écran (responsive) -->
+            <!-- center-align = centre le texte -->
+            <p class="flow-text center-align">Cette page utilise le framework Materialize CSS version 1.0.0</p>
+        </div>
+    </main>
+
+    <!-- ============================================ -->
+    <!-- SCRIPTS JAVASCRIPT -->
+    <!-- ============================================ -->
+    <!-- Lien vers le fichier JavaScript de Materialize version 1.0.0 -->
+    <!-- Ce fichier contient tout le JavaScript nécessaire pour les composants interactifs de Materialize -->
+    <!-- (animations, modals, dropdowns, carousels, etc.) -->
+    <!-- Le .min.js indique que c'est une version minifiée (compressée) pour un chargement plus rapide -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+<!-- Fin du corps du document -->
+</html>
+<!-- Fin du document HTML -->
