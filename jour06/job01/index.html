@@ -1,0 +1,248 @@
+<!-- Déclaration du type de document HTML5 -->
+<!DOCTYPE html>
+<!-- Balise racine du document HTML avec l'attribut lang="fr" pour indiquer que la langue est le français -->
+<html lang="fr">
+<head>
+    <!-- Définit l'encodage des caractères en UTF-8 pour supporter tous les caractères spéciaux -->
+    <meta charset="UTF-8">
+    <!-- Meta viewport pour rendre la page responsive sur tous les appareils (mobiles, tablettes, desktop) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Titre de la page qui apparaît dans l'onglet du navigateur -->
+    <title>Bootstrap Page - LPLATEFORME_</title>
+    
+    <!-- Lien vers le CDN de Bootstrap CSS version 5.0.2 -->
+    <!-- Le CSS de Bootstrap contient tous les styles prédéfinis pour les composants -->
+    <!-- integrity et crossorigin sont des attributs de sécurité pour vérifier l'intégrité du fichier -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    
+    <!-- Lien vers les icônes Bootstrap pour utiliser des icônes vectorielles dans la page -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+</head>
+<!-- Début du corps du document HTML qui contient tout le contenu visible -->
+<body>
+    <!-- ============================================ -->
+    <!-- SECTION NAVBAR (Barre de Navigation) -->
+    <!-- ============================================ -->
+    <!-- Composant nav avec les classes Bootstrap : -->
+    <!-- navbar = composant de navigation Bootstrap -->
+    <!-- navbar-expand-lg = la navbar sera responsive et se développera sur les grands écrans (lg = large) -->
+    <!-- navbar-dark = utilise un thème sombre pour le texte -->
+    <!-- bg-dark = fond de couleur sombre (noir/gris foncé) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <!-- container-fluid = conteneur qui prend toute la largeur de l'écran -->
+        <div class="container-fluid">
+            <!-- Lien du logo/marque de la navbar -->
+            <!-- navbar-brand = classe Bootstrap pour styliser le logo/nom de la marque -->
+            <a class="navbar-brand" href="#">LPTF</a>
+            
+            <!-- Bouton hamburger pour mobile (visible uniquement sur petits écrans) -->
+            <!-- navbar-toggler = bouton toggle pour afficher/masquer le menu sur mobile -->
+            <!-- data-bs-toggle="collapse" = indique que ce bouton contrôle un élément collapse -->
+            <!-- data-bs-target="#navbarNav" = cible l'élément avec l'id "navbarNav" -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <!-- Icône hamburger (3 barres horizontales) -->
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Conteneur des liens de navigation qui sera masqué/affiché sur mobile -->
+            <!-- collapse navbar-collapse = rend la div collapsible (repliable) -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Liste non ordonnée pour les liens de navigation -->
+                <!-- navbar-nav = classe Bootstrap pour styliser la liste de navigation -->
+                <!-- On retire ms-auto pour aligner le menu à gauche, juste après le logo -->
+                <ul class="navbar-nav">
+                    <!-- Chaque élément de la liste (nav-item) contient un lien -->
+                    <li class="nav-item">
+                        <!-- nav-link = classe Bootstrap pour styliser les liens de navigation -->
+                        <!-- active = indique que c'est la page courante -->
+                        <!-- aria-current="page" = attribut d'accessibilité indiquant la page active -->
+                        <a class="nav-link active" aria-current="page" href="#">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Units</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Skills</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- SECTION JUMBOTRON / HERO (Bandeau d'accueil) -->
+    <!-- ============================================ -->
+    <!-- Div avec fond clair et padding vertical -->
+    <!-- bg-light = fond de couleur claire (gris très clair) -->
+    <!-- py-5 = padding vertical de taille 5 (p = padding, y = axe vertical, 5 = taille) -->
+    <!-- Section d'accueil avec 3 colonnes côte à côte : Papillon | Bonjour, monde! | List-group -->
+    <div class="container my-5 bg-light" style="background-color: #f8f9fa !important;">
+        <div class="row align-items-stretch">
+            <!-- Colonne gauche : Papillon réduite pour alignement -->
+            <div class="col-md-2 d-flex justify-content-start h-100">
+                <div class="card h-100 w-100" style="min-width: 140px; max-width: 200px; min-height: 100%;">
+                    <img src="assets/img/papillon.jpg" class="card-img-top">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Un Papillon</h5>
+                        <p class="card-text">Un papillon, c'est un peu comme une chenille, mais avec des ailes. Ne pas ingérer.</p>
+                        <a href="#" class="btn btn-primary mt-auto">Commander votre propre papillon</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Colonne centrale : Bandeau Bonjour, monde! réduit -->
+            <div class="col-md-8 d-flex align-items-center">
+                <div class="w-100 bg-light p-4 rounded shadow-sm">
+                    <h1 class="display-6">Bonjour, monde!</h1>
+                    <p class="lead mb-2">Il existe plusieurs visions du terme :<br> le monde est la matière, l'espace et les phénomènes qui nous sont accessibles par les sens, l'expérience ou la raison. Le sens le plus courant désigne notre planète, la Terre, avec ses habitants et son environnement plus ou moins naturel.</p>
+                    <hr class="my-3">
+                    <p class="mb-3">Le sens étendu désigne l'univers dans son ensemble.</p>
+                    <!-- Bouton Rebouter le Monde et spinner côte à côte alignés à droite -->
+                    <div class="d-flex justify-content-start align-items-center gap-3 mb-3">
+                        <a class="btn btn-danger btn-lg" href="#" role="button">Rebouter le Monde</a>
+                        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <!-- Pagination alignée à droite -->
+                    <div class="d-flex justify-content-end mt-4">
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination mb-0">
+                                <li class="page-item">
+                                    <a class="page-link" href="#" aria-label="Previous">
+                                        <span aria-hidden="true">&laquo;</span>
+                                    </a>
+                                </li>
+                                <li class="page-item"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#" aria-label="Next">
+                                        <span aria-hidden="true">&raquo;</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <!-- Colonne droite : List-group -->
+            <div class="col-md-2 d-flex justify-content-end mt-4 mt-md-0">
+                <div class="list-group w-100" style="min-width: 140px; max-width: 180px;">
+                    <a href="#" class="list-group-item list-group-item-action active" aria-current="true">Limbes</a>
+                    <a href="#" class="list-group-item list-group-item-action">Luxure</a>
+                    <a href="#" class="list-group-item list-group-item-action">Gourmandise</a>
+                    <a href="#" class="list-group-item list-group-item-action">Avarice</a>
+                    <a href="#" class="list-group-item list-group-item-action">Colère</a>
+                    <a href="#" class="list-group-item list-group-item-action">Heresie</a>
+                    <a href="#" class="list-group-item list-group-item-action">Violence</a>
+                    <a href="#" class="list-group-item list-group-item-action">Ruse et Tromperie</a>
+                    <a href="#" class="list-group-item list-group-item-action">Trahison</a>
+                    <a href="#" class="list-group-item list-group-item-action disabled" tabindex="-1" aria-disabled="true">Internet Explorer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+        <!-- ============================================ -->
+        <!-- SECTION FORMULAIRE (Exemple de formulaire) -->
+        <!-- ============================================ -->
+        <div class="row my-5">
+            <div class="col-lg-8 offset-lg-2">
+                <h3 class="mb-4">Formulaire de Contact</h3>
+                <form>
+                    <div class="row">
+                        <!-- Colonne gauche -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="inputLogin" class="form-label">Login</label>
+                                <input type="text" class="form-control" id="inputLogin" placeholder="Votre login">
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputMotDePasse" class="form-label">Mot de passe</label>
+                                <input type="password" class="form-control" id="inputMotDePasse" placeholder="Mot de passe">
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputDogeCoin" class="form-label">DogeCoin</label>
+                                <input type="number" class="form-control" id="inputDogeCoin" placeholder="Nombre de DogeCoin">
+                            </div>
+                            <div class="mb-3">
+                                <label for="inputURL" class="form-label">URL</label>
+                                <input type="url" class="form-control" id="inputURL" placeholder="https://exemple.com">
+                            </div>
+                        </div>
+                        <!-- Colonne droite -->
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="exampleInputEmail1" class="form-label">Adresse email</label>
+                                <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="nom@exemple.com">
+                                <div id="emailHelp" class="form-text">Nous ne partagerons jamais votre email.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="exampleInputPassword1" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                                <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    <!-- ============================================ -->
+    <!-- FOOTER (Pied de page) -->
+    <!-- ============================================ -->
+    <!-- text-white = texte blanc -->
+    <!-- py-4 = padding vertical de taille 4 -->
+    <!-- mt-5 = margin-top de taille 5 -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <!-- Conteneur du footer -->
+        <div class="container">
+            <!-- Ligne avec deux colonnes -->
+            <div class="row">
+                <!-- Première colonne (gauche) - 50% sur moyens écrans et plus -->
+                <div class="col-md-6">
+                    <!-- Titre du footer -->
+                    <h5>LAPLATEFORME_</h5>
+                    <!-- Description -->
+                    <p>La plateforme de formation pour les développeurs de demain.</p>
+                </div>
+                
+                <!-- Deuxième colonne (droite) - 50% sur moyens écrans et plus -->
+                <!-- text-md-end = aligne le texte à droite sur moyens écrans et plus -->
+                <div class="col-md-6 text-md-end">
+                    <!-- Copyright -->
+                    <!-- mb-0 = pas de margin-bottom -->
+                    <!-- &copy; = symbole copyright © -->
+                    <p class="mb-0">&copy; 2025 LPLATEFORME_ - Tous droits réservés</p>
+                    <!-- Liens du footer -->
+                    <p class="mb-0">
+                        <!-- text-decoration-none = supprime le soulignement du lien -->
+                        <!-- me-3 = margin-end (droite) de taille 3 -->
+                        <a href="#" class="text-white text-decoration-none me-3">Mentions légales</a>
+                        <a href="#" class="text-white text-decoration-none">Contact</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- SCRIPTS JAVASCRIPT -->
+    <!-- ============================================ -->
+    <!-- Lien vers le fichier JavaScript de Bootstrap (version Bundle avec Popper) -->
+    <!-- Ce fichier contient tout le JavaScript nécessaire pour les composants interactifs -->
+    <!-- (navbar collapse, modal, accordion, alerts, etc.) -->
+    <!-- Popper.js est inclus dans ce bundle et gère le positionnement des tooltips/popovers -->
+    <!-- integrity et crossorigin = attributs de sécurité pour vérifier l'intégrité du fichier -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+<!-- Fin du corps du document -->
+</html>
+<!-- Fin du document HTML -->
